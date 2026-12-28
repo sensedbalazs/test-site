@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An introduction to UX for control system interfaces · Balázs Nagy</title>
+<meta name="description" content="The full text of a talk at the 3rd European EPICS Summer School, August 2026.">
+<script>
+/* Theme before first paint. Dark is the default; light only if the visitor chose it. */
+(function(){try{if(localStorage.getItem('senses-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Bold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Medium.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="An introduction to UX for control system interfaces · Balázs Nagy">
+<meta property="og:description" content="The full text of a talk at the 3rd European EPICS Summer School, August 2026.">
+<meta property="og:image" content="assets/og-home.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="status mono" data-block="masthead">
+  <div class="wrap">
+    <a class="who" href="index.html"><img class="mark" src="assets/senses-mark.png" width="24" height="24" alt=""><span>Balázs Nagy</span></a>
+    <nav aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="ess.html">Process</a>
+      <a href="services.html">Services</a>
+      <a href="about.html" aria-current="true">About</a>
+    </nav>
+    <a class="cta" href="contact.html">Contact</a>
+  </div>
+</header>
+<button class="theme float" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="track" aria-hidden="true"></span></button>
+<main id="main">
+
+<div class="page-head grid" data-block="page-head">
+    <p class="where small">Talk</p>
+    <h1>An introduction to UX for control system interfaces</h1>
+    <p class="claim">From machine state to human understanding</p>
+    <dl class="facts three" data-block="facts">
+      <div class="w4"><dt class="label">Talk</dt><dd>3rd European EPICS Summer School, August 2026</dd></div>
+      <div class="w4"><dt class="label">By</dt><dd>Balázs Nagy</dd></div>
+      <div class="w4"><dt class="label">Slides</dt><dd><a href="assets/ux-for-control-system-interfaces-slides.pdf">Download the slides (PDF)</a></dd></div>
+    </dl>
+</div>
+
+<div class="article grid" data-block="article">
+
+  <nav class="contents" data-block="contents" aria-label="On this page">
+    <p class="label soft">On this page</p>
+    <ol>
+        <li><a href="#ui-ux-opi-and-hmi">UI, UX, OPI and HMI</a></li>
+        <li><a href="#why-understanding-matters">Why understanding matters</a></li>
+        <li><a href="#the-opi-is-part-of-the-control-loop">The OPI is part of the control loop</a></li>
+        <li><a href="#situational-awareness">Situational awareness</a></li>
+        <li><a href="#consistency-across-a-facility">Consistency across a facility</a></li>
+        <li><a href="#two-interface-examples">Two interface examples</a>
+          <ol>
+            <li><a href="#system-status-before-and-after">System status: before and after</a></li>
+            <li><a href="#finding-interlocks-before-and-after">Finding interlocks: before and after</a></li>
+          </ol>
+        </li>
+        <li><a href="#takeaway">Takeaway</a></li>
+    </ol>
+  </nav>
+
+  <div class="text" data-block="text">
+
+      <p class="lead">EPICS makes machine information available across a distributed control system. But information has to reach a person who can understand what is happening and decide what to do. This is where user experience (UX) matters.</p>
+<p>This is not a talk about making screens look attractive. It is about whether people can understand and operate a machine through an interface.</p>
+<h2 id="ui-ux-opi-and-hmi">UI, UX, OPI and HMI</h2>
+<p>A user interface (UI) is everything a person interacts with. It can include screen elements such as buttons, indicators and values, as well as physical controls such as key switches, emergency stops and labels.</p>
+<p>User experience (UX) is what happens when someone uses that interface: whether they can find the information they need, understand it and make an appropriate decision. UX is not a decorative layer that can simply be added at the end. It is shaped by the choices made throughout the design.</p>
+<p>An operator interface (OPI) is the screen-based interface used in our EPICS environment, for example one built in CS-Studio or Phoebus and connected to process variables (PVs). Human-machine interface (HMI) is a broader, established term used across industrial settings.</p>
+<p>UX is not the same as visual design. Visual design is one of its tools. A screen can look polished and still be difficult to operate; a plain screen can work very well.</p>
+<h2 id="why-understanding-matters">Why understanding matters</h2>
+<p>When an interface is difficult to interpret, people take longer to notice changes, may misunderstand what they see, and must spend more mental effort. Under normal conditions, those costs may seem small. Under time pressure or during an abnormal situation, they can compound. An interface problem can become an operational problem.</p>
+<p>The Three Mile Island accident illustrates the importance of showing the actual state of a system. A relief valve was stuck open, but the control panel indicated that it was closed. The display reflected the command rather than the valve's actual state, leaving operators with an incorrect picture of the system. In an OPI, a requested setpoint should not be confused with a measured readback.</p>
+<p>The Therac-25 radiation therapy accidents show why an interface must communicate failures clearly. Software and operating conditions could leave the machine in an unsafe state, while the interface displayed an unexplained "MALFUNCTION 54" message. The message did not make the danger or the needed response clear. When something goes wrong, the interface must accurately communicate the machine's state and the seriousness of the problem.</p>
+<p>Most interface costs are less dramatic, but they still matter. Every minute spent figuring out an OPI is time not spent on the experiment. If an interface error interrupts an experiment and requires a stop, reset or restart, the lost time can become costly.</p>
+<h2 id="the-opi-is-part-of-the-control-loop">The OPI is part of the control loop</h2>
+<p>EPICS handles communication between distributed systems. Machine state is exposed as PVs, and those PVs are presented through an OPI. The operator interprets the display, makes a decision and acts on the machine. The OPI is therefore not just a window onto the control system; it is part of the control loop and a basis for decisions.</p>
+<p>Operators may be new, tired, facing an alarm flood or working in the middle of the night. An OPI should not assume that they already know everything. It should help them build an accurate picture of what is happening.</p>
+<h2 id="situational-awareness">Situational awareness</h2>
+<p>Human-factors research describes this picture as situational awareness, with three levels:</p>
+<ul><li><b>Perceive:</b> What is happening? Can the operator see the current state, alarms and changes?</li><li><b>Understand:</b> What does it mean? Is the state normal, how are the elements related, and how serious is the situation?</li><li><b>Anticipate:</b> What is likely to happen next? Where is a trend going, and is there time to act?</li></ul>
+<p>A good OPI supports all three. Perception fails when important signals are hidden or lost in noise. Understanding fails when values lack context, such as limits, setpoints or relationships to other values. Anticipation fails when the display shows only the current moment, without trends or history. Showing a value is only the first step.</p>
+<p>Several everyday design choices support understanding:</p>
+<ul><li><b>Hierarchy</b> makes clear what matters most. If everything looks equally important, nothing stands out.</li><li><b>Colour</b> can draw attention to important information, but it is most useful when applied consistently and with restraint.</li><li><b>State and feedback</b> show what the system is doing and whether an operator's action took effect.</li><li><b>Navigation</b> helps operators understand where they are, how they got there and where they can go next.</li><li><b>Consistency</b> lets operators predict how controls and displays behave, reducing the effort needed to use the interface.</li></ul>
+<p>These are not merely aesthetic decisions. Each can reduce the work required to understand the machine.</p>
+<h2 id="consistency-across-a-facility">Consistency across a facility</h2>
+<p>An EPICS facility may have many subsystems, developers and OPIs, all evolving over many years. An individual screen may function well, while the overall control environment remains difficult to learn. If every team invents different conventions, operators must learn both the machine and each interface. Knowledge can also become tied to particular people and disappear when they leave.</p>
+<p>Consistency does not mean making every screen look identical. It means allowing operators to transfer what they already know: the same state has the same visual meaning, the same action works in the same way, and navigation and alarm behaviour follow familiar patterns.</p>
+<p>A design system or style guide helps make this consistency sustainable. At ESS, the style guide sets shared conventions for typography, colour, indicator states, spacing and button placement. It is available in formats such as Figma and CS-Studio .bob files, so developers can reuse established elements.</p>
+<p>A style guide does not decide what information belongs on a particular screen or how it should be grouped. Those remain design decisions. It does reduce repeated decisions about basic conventions, such as what a colour means or where a control belongs. The benefit grows across many screens: when operators open a new OPI, familiar patterns help them read it.</p>
+<h2 id="two-interface-examples">Two interface examples</h2>
+<p>The examples below are not about whether a newer screen looks better. The useful question is what an operator can understand faster or more reliably.</p>
+<h3 id="system-status-before-and-after">System status: before and after</h3>
+<p>The original screen presented a dense grid with little visual hierarchy. Labels and statuses competed for attention, and an operator had to read through the display to find an abnormal condition. With colour used sparingly and without a clear system, the screen did little to direct attention.</p>
+<p>The revised screen organised the same information as a matrix, making it easier to compare sections and identify outliers. Status became visual: normal indicators were grey and faults red, so abnormal conditions were easier to perceive. Grouping and a highlighted affected column helped show which items belonged together. Actions such as upload, unfreeze and acknowledge were placed consistently and shown as unavailable when they could not be used.</p>
+<p>The revised screen is still information-dense. Sometimes the information cannot simply be removed; in that case, splitting the content across screens may be worth considering. Even so, the revised layout makes the important differences easier to spot and interpret.</p>
+<h3 id="finding-interlocks-before-and-after">Finding interlocks: before and after</h3>
+<p>In the original arrangement, reaching the interlock screen could take several clicks, depending on where the operator started. Each step opened another window, creating a stack that made it harder to keep track of where the operator was and how to return.</p>
+<p>The revised arrangement puts the interlocks, restrictions and configuration on one screen, reachable in one click. No information was removed; related information was reorganised so it could be understood together. The change required no new PVs or control logic. It came from deciding what belonged on the same screen.</p>
+<p>This is a practical UX improvement: the largest gains often come not from visual polish, but from organising information around the operator's task.</p>
+<h2 id="takeaway">Takeaway</h2>
+<p>It is not enough to ask whether an OPI displays the correct information. That tells us about the machine. We also need to ask whether the operator can understand the right thing at the right time. Those are different questions, and the second is harder.</p>
+<p>EPICS connects machines. OPIs connect those machines to people. UX is the quality of that connection.</p>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="footer callfoot" data-block="footer">
+  <div class="wrap">
+    <section class="callbox" aria-labelledby="call-title">
+      <div class="cb-text">
+        <h2 class="cb-head" id="call-title">Start with<br>a call</h2>
+        <p class="cb-say">Call me about your operator screens, or write first and we will agree a time.</p>
+        <div class="keys"><a class="key go" href="tel:+46703078672" aria-label="Call +46 70 307 86 72">+46 70 307 86 72</a><a class="key" href="mailto:balazs@senses.hu?subject=Operator%20screens&amp;body=System%3A%20%0D%0AControl%20system%20(EPICS%20and%20Phoebus%2C%20or%20other)%3A%20%0D%0AScreens%20you%20need%20(new%2C%20or%20a%20redesign)%3A%20%0D%0AGood%20times%20for%20a%20call%3A%20%0D%0A" aria-label="Email balazs@senses.hu">balazs@senses.hu</a></div>
+        <p class="cb-more"><a href="contact.html">CV, LinkedIn and all contact details</a></p>
+      </div>
+      <div class="cb-field" aria-hidden="true"><i></i></div>
+    </section>
+    <div class="base mono">
+      <span>Balázs Nagy · Senses · Lund, Sweden</span>
+      <nav></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  if (!btn) return;
+  function set(theme, keep) {
+    root.setAttribute('data-theme', theme);
+    var t = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'; btn.setAttribute('aria-label', t); btn.title = t;
+    if (keep) { try { localStorage.setItem('senses-theme', theme); } catch (e) {} }
+  }
+  set(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  btn.addEventListener('click', function () {
+    set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+})();
+</script>
+</body>
+</html>

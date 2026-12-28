@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensed – Fire Carried Far</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Doto:wght@600..900&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: a 1980s machine telling a story from the far future, plainly.
+     IDEA: an amber monochrome monitor beside a clean typed manuscript.
+     PICTURE: the playing painting on the monitor.
+     COLOUR and TYPE: phosphor amber on near-black, black ink on white; both columns Doto headlines and Courier Prime text.
+     LAYOUT: monitor column left (scrolls on its own, play controls stay at its top), white text right with a table of contents. */
+  :root {
+    color-scheme: light;
+    --crt: #0e0d0a; --amber: #ffb000; --amber-2: #c98b00; --amber-dim: rgba(255, 176, 0, .3);
+    --white: #ffffff; --hole: #d3cec2; --ink: #1e1d1b; --ink-2: #3c3a35; --rule: #bdb8ad;
+    --term: "VT323", "Courier New", monospace; --dots: "Doto", "Courier New", monospace;
+    --nlq: "Courier Prime", "Courier New", Courier, monospace;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 24px; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--ink); overflow-x: clip; font: 17.5px/1.7 var(--nlq); }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible, a:focus-visible { outline: 2px dashed var(--amber-2); outline-offset: 2px; }
+
+  .app { display: grid; grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); min-height: 100vh; }
+
+  /* the monitor (scrolls with the page; only .now stays) */
+  .listen { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain;
+    color: var(--amber); font-family: var(--nlq); padding: 30px 28px 40px;
+    background: repeating-linear-gradient(rgba(255, 176, 0, .035) 0 1px, transparent 1px 3px), radial-gradient(120% 60% at 50% 20%, #17150f, var(--crt) 70%);
+    border-right: 10px solid #2a2823; text-shadow: 0 0 5px rgba(255, 176, 0, .45); }
+  .cover { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: #000;
+    box-shadow: 0 0 0 1px rgba(255, 176, 0, .35); }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .9s steps(6); }
+  .cover img.back { opacity: 0; }
+  .cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(rgba(0, 0, 0, .1) 0 1px, transparent 1px 3px); }
+  .album { margin: 18px 0 0; font-family: var(--dots); font-weight: 900; font-size: 30px; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; }
+  .artist { margin: 18px 0 0; font-weight: 700; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: var(--amber-2); text-shadow: none; }
+  .artist + .album { margin-top: 4px; }
+  .sub { margin: 6px 0 16px; font-size: 15px; font-weight: 700; color: var(--amber-2); text-shadow: none; }
+  .now { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; margin: 0 -28px; padding: 12px 28px;
+    background: var(--crt); border-top: 1px solid var(--amber-dim); border-bottom: 1px solid var(--amber-dim); }
+  .ctrl { width: 46px; height: 46px; flex: none; border: 2px solid var(--amber); background: transparent; color: var(--amber);
+    font-family: var(--nlq); font-weight: 700; font-size: 18px; cursor: pointer; display: grid; place-items: center; text-shadow: inherit; }
+  .ctrl.main { width: 54px; height: 54px; background: var(--amber); color: var(--crt); text-shadow: none; font-size: 20px; }
+  .ctrl:hover { background: rgba(255, 176, 0, .15); } .ctrl.main:hover { background: #ffc233; }
+  .nowtext { flex: 1; line-height: 1.05; }
+  .nowtitle { font-size: 16px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nowtitle::after { content: "▌"; margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .nowtime { font-size: 14.5px; margin-top: 4px; color: var(--amber-2); text-shadow: none; font-variant-numeric: tabular-nums; }
+  .now, .dock { flex-wrap: wrap; }
+  /* the scrub line: click or drag to jump inside the song; arrow keys move 5 s */
+  .scrub { flex: 0 0 100%; order: 5; position: relative; height: 12px; margin-top: 12px; border: 1px solid var(--amber);
+    cursor: pointer; touch-action: none; }
+  .scrub::before { content: ""; position: absolute; inset: -14px 0; }
+  .scrub i { position: absolute; left: 1px; top: 1px; bottom: 1px; width: 0; background: var(--amber); box-shadow: 0 0 6px rgba(255, 176, 0, .5); }
+  .scrub i::after { content: ""; position: absolute; right: -2px; top: -5px; bottom: -5px; width: 4px; background: var(--amber); }
+  .scrub:focus-visible { outline: 2px dashed var(--amber-2); outline-offset: 4px; }
+  .dock .scrub { margin-top: 8px; margin-bottom: 4px; }
+  .tracks { list-style: none; margin: 16px 0 0; padding: 0; }
+  .tracks li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+    padding: 8px 6px; border-bottom: 1px dashed var(--amber-dim); cursor: pointer; }
+  .tracks li:hover { background: rgba(255, 176, 0, .08); }
+  .tracks li.playing { background: var(--amber); color: var(--crt); text-shadow: none; }
+  .tracks img { width: 46px; height: 46px; object-fit: cover; display: block; }
+  .tracks .tn { font-size: 14.5px; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: .03em; }
+  .tracks .td { font-size: 14.5px; font-variant-numeric: tabular-nums; }
+
+  /* the dock: the same controls, fixed at the top on narrow screens once the monitor has scrolled away */
+  .dock { position: fixed; left: 0; right: 0; top: 0; z-index: 20; display: none; align-items: center; gap: 10px; padding: 8px 12px;
+    background: var(--crt); color: var(--amber); font-family: var(--nlq); border-bottom: 3px solid #2a2823; text-shadow: 0 0 5px rgba(255, 176, 0, .45);
+    transform: translateY(-110%); transition: transform .2s ease; }
+  .dock.show { transform: none; }
+  .dock .ctrl { width: 42px; height: 42px; } .dock .ctrl.main { width: 46px; height: 46px; }
+
+  /* the text, on white */
+  main { position: relative; padding: clamp(32px, 4vw, 64px) clamp(20px, 5vw, 72px) 80px clamp(58px, 5vw, 84px); }
+  /* the tractor-feed edge of the printout: punched holes and the dashed tear line, left side of the text column only */
+  main::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 36px; pointer-events: none;
+    /* each hole: a darker disc with a lighter, slightly lower disc inside it, so a thin shadow sits along the top edge */
+    background-image: radial-gradient(circle at 18px 13.4px, #e6e2d9 0 3.4px, rgba(230, 226, 217, 0) 5.2px),
+                      radial-gradient(circle at 18px 12px, #aaa597 0 4px, #cbc6ba 5.2px, rgba(203, 198, 186, 0) 6px);
+    background-size: 36px 24px; background-repeat: repeat;
+    border-right: 1px dashed #c4bfb3; }
+  .doc { max-width: 760px; }
+  .toc { margin: 0 0 48px; padding: 0 0 24px; border-bottom: 1px solid var(--rule); }
+  .toc h2 { margin-bottom: 14px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc a { display: flex; align-items: baseline; gap: 10px; text-decoration: none; padding: 7px 0; min-height: 44px; }
+  .toc .no { font-weight: 700; width: 2.2em; flex: none; }
+  .toc .t { font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+  .toc .lead-dots { flex: 1; border-bottom: 2px dotted var(--ink-2); transform: translateY(-5px); min-width: 24px; }
+  .toc .pg { font-variant-numeric: tabular-nums; }
+  .toc a:hover .t { text-decoration: underline; }
+  .toc .subs { list-style: none; margin: 0 0 6px 2.2em; padding: 0; }
+  .toc .subs a { min-height: 36px; padding: 4px 0; }
+  .toc .subs .t { font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .part { padding-bottom: 12px; }
+  .part + .part { margin-top: 36px; padding-top: 40px; border-top: 1px solid var(--rule); }
+  .part p { max-width: 66ch; }
+  h2 { font-family: var(--dots); font-weight: 900; font-size: clamp(25px, 2.4vw, 30px); line-height: 1.15; letter-spacing: .02em;
+    text-transform: uppercase; margin: 0 0 20px; }
+  h3 { font-family: var(--dots); font-weight: 900; font-size: 21px; line-height: 1.15; text-transform: uppercase; margin: 34px 0 8px; }
+  .lead { font-weight: 700; margin: 0 0 24px; }
+  .piece { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 26px; padding: 28px 0; border-top: 1px dashed var(--rule); }
+  .piece:first-of-type { border-top: 0; padding-top: 6px; }
+  .piece img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .piece h3 { margin-top: 0; }
+  .piece .zoom { align-self: start; }
+  .facts { font-size: 14.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; line-height: 1.5; color: var(--ink-2); margin: 0 0 14px; }
+  .facts b { color: var(--ink); }
+  .hear { color: var(--ink-2); padding-left: 18px; border-left: 3px dotted var(--ink-2); }
+  .jump { border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 7px 12px; min-height: 44px;
+    font: 700 14.5px/1.2 var(--nlq); text-transform: uppercase; cursor: pointer; margin: 6px 8px 0 0; white-space: nowrap; }
+  .jump:hover { background: var(--ink); color: var(--white); }
+  .jump b { margin-right: 6px; }
+  blockquote { margin: 18px 0; padding: 14px 18px; border: 1px dashed var(--ink-2); }
+  blockquote .who { display: block; font-size: 14.5px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; margin: 12px 0 20px; }
+  td, th { text-align: left; padding: 9px 10px; border-bottom: 1px dashed var(--rule); vertical-align: top; }
+  th { font-weight: 700; text-transform: uppercase; font-size: 14.5px; }
+  .tests { display: grid; gap: 12px; margin: 16px 0 24px; }
+  .tests div { border: 1px solid var(--ink-2); padding: 14px 16px; }
+  .tests b { display: block; text-transform: uppercase; } .tests span { color: var(--ink-2); font-size: 16px; }
+  .tests audio { width: 100%; margin-top: 10px; }
+  .credits p { margin: 0 0 14px; }
+  .zoom { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
+  .cover { cursor: zoom-in; }
+  .lightbox { position: fixed; inset: 0; z-index: 50; margin: 0; padding: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    border: 0; background: rgba(14, 13, 10, .94); color: var(--amber); font-family: var(--nlq); }
+  .lightbox[open] { display: grid; grid-template-rows: 1fr auto; place-items: center; }
+  .lightbox::backdrop { background: transparent; }
+  .lightbox img { max-width: min(92vw, 1200px); max-height: calc(100vh - 110px); object-fit: contain; display: block; margin-top: 24px;
+    box-shadow: 0 0 0 1px rgba(255, 176, 0, .3), 0 20px 60px rgba(0, 0, 0, .6); }
+  .lightbox .cap { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 15px; padding: 14px 70px 22px; text-align: center; }
+  .lb-btn { position: absolute; width: 48px; height: 48px; border: 2px solid var(--amber); background: var(--crt); color: var(--amber);
+    font: 700 24px/1 var(--nlq); cursor: pointer; display: grid; place-items: center; }
+  .lb-btn:hover { background: var(--amber); color: var(--crt); }
+  .lb-close { top: 14px; right: 14px; }
+  .lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+  .back { margin: 22px 0 0; font-size: 14.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .back a { text-decoration: none; border-bottom: 1px dotted var(--ink-2); display: inline-block; padding: 8px 0 2px; }
+  .back a:hover { border-bottom-style: solid; }
+  .piece .back { margin-top: 14px; }
+  .list { padding-left: 1.2em; max-width: 66ch; } .list li { margin: 0 0 10px; }
+  .links { font-weight: 700; }
+  footer a { color: inherit; }
+  footer { font-size: 14px; text-transform: uppercase; color: var(--ink-2); padding: 24px 0 0; }
+
+  /* desktop: the monitor fits the screen with no scrolling; the cover shrinks to the height that is left */
+  @media (min-width: 901px) {
+    .listen { display: flex; flex-direction: column; padding: 22px 28px 18px; overflow-y: auto; container-type: inline-size; }
+    .head { display: contents; }
+    .head > div:last-child { flex: none; }
+    .coverwrap { flex: 0 1 100cqw; min-height: 150px; container-type: size; display: grid; justify-items: center; align-items: start; }
+    .cover { width: min(100cqw, 100cqh); }
+    .artist { margin-top: 14px; }
+    .album { font-size: 27px; }
+    .sub { margin: 4px 0 12px; }
+    .now { padding: 10px 28px; flex: none; }
+    .tracks { margin-top: 8px; flex: none; }
+    .tracks li { grid-template-columns: 38px minmax(0, 1fr) auto; padding: 5px 6px; }
+    .tracks img { width: 38px; height: 38px; }
+  }
+  /* short desktop windows: a small cover beside the title, so the player still fits */
+  @media (min-width: 901px) and (max-height: 719px) {
+    .listen { padding-top: 16px; padding-bottom: 12px; }
+    .head { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: end; margin-bottom: 10px; }
+    .coverwrap { min-height: 0; container-type: normal; display: block; }
+    .cover { width: 96px; }
+    .artist { margin-top: 0; }
+    .album { font-size: 23px; }
+    .sub { margin-bottom: 0; }
+    .tracks li { padding: 3px 6px; }
+    .tracks img { width: 34px; height: 34px; }
+  }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .listen { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 10px solid #2a2823; padding: 20px 18px 24px; }
+    .head { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: end; margin-bottom: 16px; }
+    .artist { margin-top: 0; }
+    .album { margin-top: 0; font-size: 26px; }
+    .sub { margin-bottom: 0; }
+    .now { position: static; margin: 0 -18px; padding: 10px 18px; }
+    .dock { display: flex; }
+    html { scroll-padding-top: 76px; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16.5px; }
+    main { padding-left: 38px; padding-right: 16px; }
+    main::before { width: 20px; background-size: 20px 20px;
+      background-image: radial-gradient(circle at 10px 10.8px, #e6e2d9 0 2px, rgba(230, 226, 217, 0) 3.2px),
+                        radial-gradient(circle at 10px 10px, #aaa597 0 2.4px, #cbc6ba 3.2px, rgba(203, 198, 186, 0) 3.8px); }
+    .piece { grid-template-columns: 1fr; gap: 16px; }
+    .piece img { max-width: 220px; }
+    table { font-size: 14.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cover img, .dock { transition: none; } .nowtitle::after { animation: none; } }
+</style>
+</head>
+<body>
+<div class="dock" id="dock" aria-hidden="true">
+  <button class="ctrl" data-act="prev" aria-label="Previous" tabindex="-1">«</button>
+  <button class="ctrl main" data-act="toggle" aria-label="Play or pause" tabindex="-1">▶</button>
+  <button class="ctrl" data-act="next" aria-label="Next" tabindex="-1">»</button>
+  <div class="nowtext"><div class="nowtitle" id="dockTitle">Listen from the start</div></div>
+  <div class="scrub" role="slider" tabindex="-1" aria-label="Position in the track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged painting">
+  <img id="lbImg" src="cover.jpg" alt="">
+  <div class="cap" id="lbCap">Fire Carried Far</div>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+</dialog>
+<div class="app">
+<aside class="listen" aria-label="Album player">
+  <div class="head">
+    <div class="coverwrap"><div class="cover" id="coverBox" role="button" tabindex="0" aria-label="Enlarge the cover">
+      <img id="coverA" src="cover.jpg" alt="A dark cliff wall rises above a winding river valley under a smoky sky and a small pale sun. Across the rock runs a thin glowing amber line that steps up five times, each step lower than the last, and ends in a single point of light above the title in glowing dot-matrix capitals.">
+      <img id="coverB" class="back" src="cover.jpg" alt="" aria-hidden="true">
+    </div></div>
+    <div>
+      <div class="artist">Sensed</div>
+      <div class="album">Fire Carried Far</div>
+      <p class="sub">6 tracks · 17 min · Dec 2026</p>
+    </div>
+  </div>
+  <div class="now" id="now">
+    <button class="ctrl" data-act="prev" aria-label="Previous">«</button>
+    <button class="ctrl main" data-act="toggle" aria-label="Play or pause">▶</button>
+    <button class="ctrl" data-act="next" aria-label="Next">»</button>
+    <div class="nowtext"><div class="nowtitle" id="nowTitle">Listen from the start</div>
+      <div class="nowtime" id="nowTime">17:00</div></div>
+    <div class="scrub" role="slider" tabindex="0" aria-label="Position in the track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  </div>
+  <ol class="tracks" id="tracks"></ol>
+</aside>
+
+<main>
+<div class="doc">
+  <nav class="toc" id="contents" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#about"><span class="no">1</span><span class="t">About</span><span class="lead-dots"></span><span class="pg">1</span></a></li>
+      <li><a href="#story"><span class="no">2</span><span class="t">The story</span><span class="lead-dots"></span><span class="pg">2</span></a></li>
+      <li><a href="#pieces"><span class="no">3</span><span class="t">The pieces</span><span class="lead-dots"></span><span class="pg">3</span></a>
+        <ol class="subs" id="tocPieces"></ol></li>
+      <li><a href="#making"><span class="no">4</span><span class="t">How it was made</span><span class="lead-dots"></span><span class="pg">4</span></a></li>
+      <li><a href="#credits"><span class="no">5</span><span class="t">Credits and contact</span><span class="lead-dots"></span><span class="pg">5</span></a></li>
+    </ol>
+  </nav>
+<section class="part about" id="about">
+    <h2>About</h2>
+    <p class="lead">Fire Carried Far is an album by Sensed, made together with several LLMs.</p>
+    <p>Sensed is Balázs Nagy, a Hungarian designer based in Lund, Sweden. He has worked under that name since 2008, for
+      clients, agencies and start-ups, in more fields than one job title can hold: visual identities, digital
+      products, typography, and the interfaces operators use to run a particle accelerator.</p>
+    <p class="links"><a href="https://www.senses.hu">www.senses.hu</a> · <a href="mailto:balazs@senses.hu">balazs@senses.hu</a></p>
+    <p class="back"><a href="#contents">↑ Back to top</a></p>
+  </section>
+
+  <section class="part" id="story">
+    <h2>The story</h2>
+    
+    <p>Earth is long behind us, and the single ship carrying what is left of us is coming apart.</p>
+    <p>Below, an unnamed planet turns in the dark. We don't choose it—gravity does.</p>
+    <p>The hull catches a mountain ridge and holds. Bruised, filthy, and half-deaf from the impact, we climb out of the
+      harnesses. For now, the wreck keeps the wind out.</p>
+    <p>As the power dies, the corridors turn cold as caves. Where the fires burn, our hands leave pale silhouettes in the
+      soot along the steel—the first marks of a new history on a dead hull.</p>
+    <p>Beyond the torn plating, the land stretches out under a low, shifting sky. Things move up in the cloud cover—too
+      slow for wind, too heavy for birds.</p>
+    <p>Rations run thin, then the water. One by one we shed the gear that kept us alive in transit: the suits, the lamps,
+      the humming boxes. When the ship finally gives way, all that's left is wet stone, a dark lake under the mountain,
+      and an ember carried out of the wreckage.</p>
+    <p>Six pieces trace the fall, and what survives it.</p>
+    <p class="back"><a href="#contents">↑ Back to top</a></p>
+  </section>
+
+  <section class="part" id="pieces">
+    <h2>The pieces</h2>
+    <div id="pieceList"></div>
+    <p class="back"><a href="#contents">↑ Back to top</a></p>
+  </section>
+
+  <section class="part" id="making">
+    <h2>How it was made</h2>
+    <p class="lead">I wanted to see whether a person and a few language models could make something emotional
+      together: not a demo, but a concept album with a story you can feel. It took one weekend, 5–6 December 2026.</p>
+
+    <h3>Who did what</h3>
+    <ul class="list">
+      <li><b>Claude</b> (Claude Code, Opus 5.5) made the sounds. Audacity can’t be controlled from outside, so Claude
+        wrote the music as a program and ran it inside Audacity, clicking through the menus and dialogs the way a
+        person would.</li>
+      <li><b>ChatGPT</b> (6.2 Sol) made the images: the album cover, the painting for each piece and the animation.</li>
+      <li><b>Gemini NEON</b> went over the text at the end and ironed out the wording.</li>
+      <li><b>I</b> wrote the story and the scenes of the first four pieces, decided where it should go, and did all the
+        listening. Claude can’t hear, so everything it made had to pass through my ears first.</li>
+    </ul>
+
+    <h3>The weekend</h3>
+    <p>On Saturday afternoon, at 13:36, we made the first test: a plain synthesizer tone. The first sounds were
+      synthesizers, and they sounded like synthesizers. I said so, and Claude replaced them with real recordings. For
+      the next ten hours the routine was the same: Claude built something, I listened, I said what was wrong, and
+      Claude changed it. By 23:10 there were rough drafts of all six scenes.</p>
+    <p>On Sunday morning, from 07:11, we worked on melodies and drums. The first tune was too busy and clashed, so it
+      was cut to half the notes and moved to a plain key. Then it got a little distortion, and each piece was shaped
+      to start almost silent and build to one moment of its story. By 08:45 all six pieces were finished.</p>
+
+    <h3>Where the sounds come from</h3>
+    <p>Everything you hear on the finished pieces comes from recordings on my Mac:</p>
+    <ul class="list">
+      <li>the orchestral instruments in GarageBand: French horn, tuba, trombones, flute, strings, classical guitar,
+        glockenspiel, and percussion (taiko, slit drum, tam-tam, China gong, anvil, woodblocks);</li>
+      <li>77 sound effects from Final Cut Pro: wind, rain, thunder, fire, machines, a hand slapping stone, animals;</li>
+      <li>a real cave from Logic Pro’s library, slowed down to sound bigger.</li>
+    </ul>
+    <p>The creatures are several animals layered and slowed until you can’t name any of them.</p>
+
+    <h3>The program</h3>
+    <p>Each piece is built by one program inside Audacity, about 1,500 lines long. It writes the tune bar by bar,
+      places every recorded note, drum and sound, shapes the volume over time and mixes it all inside the cave. The
+      same settings always give the same piece, and building one takes under two minutes.</p>
+    <p>Claude can’t hear, so it checked its work with numbers: how loud each piece is, second by second, and the
+      pitch of each instrument recording. Audacity also hides the program’s error messages behind a single “Applying
+      effect failed”, so the program reports its progress one layer at a time, and a failure shows where it
+      stopped.</p>
+
+    <h3>The tunes</h3>
+    <p>The tunes grow from cells of two to five notes taken from six old fugues, transcribed by the Mutopia Project.
+      Each cell stands for something in the story.</p>
+    <table>
+      <tr><th>Motif</th><th>From</th><th>Meaning</th></tr>
+      <tr><td>Signal</td><td>de Grigny, Fugue à 5; Weckmann, Fantasia in D minor</td><td>the ship’s beacon</td></tr>
+      <tr><td>Fall</td><td>Roberday, Fugue 5</td><td>the loss of Earth</td></tr>
+      <tr><td>Name</td><td>Rimsky-Korsakov, Fugue on B-A-C-H</td><td>memory</td></tr>
+      <tr><td>Breath</td><td>Pachelbel, Magnificat Fugue III.7; de Grigny</td><td>the planet breathing</td></tr>
+      <tr><td>Climb</td><td>Roberday; Bach, Fugue in C major BWV 953</td><td>hope</td></tr>
+      <tr><td>Wake</td><td>Roberday</td><td>waking</td></tr>
+    </table>
+    <p>Each piece has an eight-bar tune, a question and an answer, heard three times and changed each time: far away,
+      then near, then with everything; or only the question; or the answer with its last note missing.</p>
+    <div class="tests">
+      <div><b>Test 1: first draft</b><span>A busy Phrygian horn over the machine tick and struck metal.</span>
+        <audio controls preload="none" src="audio/test-01-first-tune.mp4"></audio></div>
+      <div><b>Test 2: stripped back</b><span>Half as many notes, plain minor key, tuba locked to chord tones.</span>
+        <audio controls preload="none" src="audio/test-02-calmer-tune.mp4"></audio></div>
+      <div><b>Test 3: with grit</b><span>The same arrangement pushed through soft distortion.</span>
+        <audio controls preload="none" src="audio/test-03-distortion.mp4"></audio></div>
+    </div>
+
+    <h3>Percussion</h3>
+    <p>I missed the percussion, so we agreed to use it where it makes sense:</p>
+    <ul class="list">
+      <li><b>Hull Light:</b> switch clicks and tin ticks, dead on the grid; an anvil during the fall</li>
+      <li><b>Soot Hands:</b> palms slapping stone, panned left and right, answered by a slit drum</li>
+      <li><b>Weather of Another Sun:</b> loose rock hits, unsteady rain, and thunder</li>
+      <li><b>The Ship Goes Quiet:</b> a machine tick dragging to a stop, then a heartbeat</li>
+      <li><b>Waking Breath:</b> no drums—just deep gongs swelling like breath</li>
+      <li><b>Ember Kept:</b> a soft taiko keeping a slow pulse beside the fire</li>
+    </ul>
+
+    <h3>Things that went wrong</h3>
+    <ul class="list">
+      <li>The classical guitar recordings are labelled an octave too low. We found it by measuring the pitch, not by
+        ear.</li>
+      <li>For a while, every slowed-down sound landed in the first second of its piece. Crashes, creatures and
+        rockfalls all piled up at 0:01 while the rest sat empty. One line of code fixed it.</li>
+      <li>In one version of Weather of Another Sun, a creature far away echoed so loudly in the cave that it drowned
+        out the real climax. The loudness numbers showed it, and we rebuilt the mix.</li>
+      <li>Nothing was deleted. Every discarded version is still on the drive.</li>
+    </ul>
+    <p class="back"><a href="#contents">↑ Back to top</a></p>
+  </section>
+
+
+  <section class="part" id="credits">
+    <h2>Credits and contact</h2>
+    <div class="credits">
+    <p><b>Fire Carried Far</b> is an experiment in making a concept album with an AI.</p>
+    <p><b>Made:</b> 5–6 December 2026.</p>
+    <p><b>Sensed:</b> concept, story, scenes 1–4, direction, listening, plus the cover and paintings (generated with Chat GPT 6.2 Sol).</p>
+    <p><b>Claude Code Opus 5.5</b> (Anthropic): scenes 5–6, melodies, Nyquist code, production.</p>
+    <p><b>Gemini NEON</b> (Google): text editing and copywriting.</p>
+    <p><b>Sounds:</b> Apple’s GarageBand, Logic Pro, and Final Cut Pro libraries.</p>
+    <p><b>Melodic cells:</b> from fugues by F. Roberday, J. Pachelbel, N. de Grigny, M. Weckmann, N. Rimsky-Korsakov,
+      and J. S. Bach (via the <a href="https://www.mutopiaproject.org">Mutopia Project</a>; Roberday’s Fugue 5 and
+      Pachelbel’s Magnificat Fugue III.7 under CC BY-SA, all others public domain).</p>
+    <p><b>Built with</b> Audacity 4 and Nyquist.</p>
+    </div>
+    <h3>Contact</h3>
+    <p>Questions, licensing, or just to say you listened:</p>
+    <ul class="list contact">
+      <li>Website: <a href="https://www.senses.hu">www.senses.hu</a></li>
+      <li>Email: <a href="mailto:balazs@senses.hu?subject=Fire%20Carried%20Far">balazs@senses.hu</a></li>
+    </ul>
+    <p class="back"><a href="#contents">↑ Back to top</a></p>
+  </section>
+
+  <footer>Fire Carried Far · Sensed · December 2026 · <a href="https://www.senses.hu">senses.hu</a></footer>
+</div>
+</main>
+</div>
+<script>
+{
+const TRACKS = [
+  { t: "Hull Light", a: "01-hull-light-short", c: "01-hull-light",
+    alt: "Fog-wrapped grey cliffs with a thin seam of orange lights burning along the slope.",
+    facts: "<b>2:45</b> · E minor · 66 bpm (strict) · French horn · scene: Sensed",
+    scene: "High above the atmosphere, the last ship begins an unplanned descent. Bulkheads groan under the heat; deck lights snap off one by one down the corridor. Nobody talks about what happens after touchdown. Right now, survival just means the hull holding together long enough to hit rock.",
+    hear: "Near-silence in orbit—a low drone, the ship’s steady hum, and a mechanical click marking time. Out in the distance, a French horn calls out. As the hull hits upper air, the melody moves closer with a tuba anchoring the bottom. By the time the drop turns violent, everything collides: strings, glockenspiel, struck metal, and tearing wind. The theme resolves just as the ship meets the ridge. Then settling dust, a stammering tick, and the horn answering back, much slower.",
+    jumps: [[18, "distant horn"], [40, "entry"], [101, "impact"], [151, "after the dust"]] },
+  { t: "Soot Hands", a: "02-soot-hands-short", c: "02-soot-hands",
+    alt: "Rust and soot washed across a pale wall, marked with faint handprints.",
+    facts: "<b>2:50</b> · D minor · 72 bpm · flute · scene: Sensed",
+    scene: "In the unpowered sections of the ship, where loose cables hang from the ceiling, we stop calling them corridors. Small fires burn on the deck plates while rain hammers the torn hull overhead, and pale handprints gather in the soot along the cold steel. Follow the draft far enough and the wreck opens onto wet rock and a sky that belongs to nothing we know—where a vast shape hangs motionless in the mist, too heavy to be a cloud.",
+    hear: "Loose sparks and a failing electrical hum. Bare palms slap stone, left and right, while a flute climbs and drops back. The space opens up: rain on sheet metal, crackling fire, a slit drum answering the hands. Outside, wind carries distant, unidentifiable calls. On the third pass the whole ensemble swells—then the percussion cuts dead as the shape appears.",
+    jumps: [[27, "palms on stone"], [53, "the corridor"], [113, "outside"], [143, "the shape in the mist"]] },
+  { t: "Weather of Another Sun", a: "03-weather-of-another-sun-short", c: "03-weather-of-another-sun",
+    alt: "Pale clouds turning slowly across a green-grey sky.",
+    facts: "<b>3:00</b> · A minor · ~63 bpm (drifting) · bowed strings · scene: Sensed",
+    scene: "Beyond the hull, the ground opens out under clouds that wheel and sag as if carrying weight. Whatever keeps them aloft also holds the slow, circling shapes drifting between them. When one drops lower, we bolt back inside the wreck and wait in the dark. Far off across the valley stands the outline of a collapsed structure—too straight to be rock, too old to help us.",
+    hear: "Wind humming at the pitch of the clouds, with bowed strings carrying the melody overhead. Loose gravel and rain fall slightly out of time, followed by thunder. A low roar pushes closer until the creature is right above the wreck. Back inside, the strings pose their question one last time, and get only silence back.",
+    jumps: [[23, "bowed strings"], [65, "thunder"], [104, "overhead"], [126, "silence"]] },
+  { t: "The Ship Goes Quiet", a: "04-the-ship-goes-quiet-short", c: "04-the-ship-goes-quiet",
+    alt: "A dark storm hanging over flat water, split by a single thin crack of light.",
+    facts: "<b>3:00</b> · B♭ minor · 66 bpm, slowing to a halt · low trombones · scene: Sensed",
+    scene: "Back inside, we take stock. The food and water won’t carry us across the valley. So we go down instead of out—stripping off the heavy suits, leaving the dead instruments on the floor. Half-dressed, we follow the fissure the crash tore open in the mountain until the rock widens around a black underground lake. Behind us, the hull finally buckles under falling stone, taking whoever stayed behind. Alone at the water’s edge, one of us stops fighting the pull of the dark.",
+    hear: "Low trombones leaning over a weary mechanical tick. On the second pass, the tempo drags until the power gives out completely. Dripping water, stone, a pulse. Far up the tunnel, the ship collapses. Left alone, the tuba drags through the answer and drops off before the final note. Deep in the cavern, the wind starts to pitch itself into a hum.",
+    jumps: [[55, "losing power"], [94, "blackout"], [114, "the collapse"], [131, "alone"]] },
+  { t: "Waking Breath", a: "05-waking-breath-short", c: "05-waking-breath",
+    alt: "Pale light rippling across water, viewed from beneath the surface.",
+    facts: "<b>2:45</b> · F Lydian · 60 bpm (breathing pace) · tuned wind and glockenspiel · scene: Claude",
+    scene: "Beneath the surface, the panic ebbs. The sound down here isn’t a voice so much as the mountain itself—water moving through flooded shafts, wind pulling through cracked stone, echoing back the same intervals the ship’s systems used to hum. For a long moment, the rock and the swimmer share the same slow breath.",
+    hear: "No percussion. Recorded wind, tuned to the melody, sings in wide intervals while deep gongs swell and fade with their attacks hidden. The wind calls out and the glockenspiel answers. On the final pass, every layer locks together while the cave resonance holds the chord underneath.",
+    jumps: [[20, "tuned wind"], [76, "glockenspiel"], [100, "full resonance"]] },
+  { t: "Ember Kept", a: "06-ember-kept-short", c: "06-ember-kept",
+    alt: "Warm brown dusk with a single red ember sitting low on the horizon.",
+    facts: "<b>2:40</b> · C major · 60 bpm (resting pulse) · classical guitar, then soft strings · scene: Claude",
+    scene: "Someone pulls themselves out of the lake, shivering. The ship is buried for good. On the wet stone, a fire catches from the last live coal carried out of the wreck—a lineage of fire dragged all the way from Earth. Beside the flame, a hand leaves a pale silhouette in the fresh soot on the cavern wall. Somewhere in the rubble, one surviving indicator light clicks once and goes dark. The fire holds.",
+    hear: "Cold draft and the last dying snap of static. A classical guitar enters over a soft, heartbeat drum. One sharp relay click, and the fire builds. For the final statement, the guitar asks and soft strings finally complete the climb to the high note—leaving only the fire and the drum.",
+    jumps: [[20, "guitar"], [56, "last click"], [116, "the strings climb"]] },
+];
+const $ = id => document.getElementById(id);
+const audio = new Audio(); audio.preload = "metadata";
+const list = $("tracks");
+const coverA = $("coverA"), coverB = $("coverB");
+let current = -1, playAll = false, front = coverA;
+const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+const dur = tr => (tr.facts.match(/<b>([\d:]+)<\/b>/) || [])[1] || "";
+const num = i => String(i + 1).padStart(2, "0");
+
+list.innerHTML = TRACKS.map((tr, i) => `<li data-i="${i}" tabindex="0" role="button" aria-label="Play track ${i + 1}: ${tr.t}, ${dur(tr)}">
+  <img src="covers/${tr.c}.jpg" alt=""><span class="tn">${num(i)} ${tr.t}</span><span class="td">${dur(tr)}</span></li>`).join("");
+$("pieceList").innerHTML = TRACKS.map((tr, i) => `<article class="piece" id="piece-${i + 1}"><button class="zoom" data-z="${i + 1}" aria-label="Enlarge the painting for ${tr.t}"><img src="covers/${tr.c}.jpg" alt="Painting for ${tr.t}: ${tr.alt}" loading="lazy"></button>
+  <div><h3>${i + 1} · ${tr.t}</h3><p class="facts">${tr.facts}</p><p>${tr.scene}</p><p class="hear">${tr.hear}</p>
+  <div>${tr.jumps.map(j => `<button class="jump" data-t="${i}" data-s="${j[0]}"><b>${fmt(j[0])}</b>${j[1]}</button>`).join("")}</div>
+  <p class="back"><a href="#contents">↑ Back to top</a></p></div></article>`).join("");
+$("tocPieces").innerHTML = TRACKS.map((tr, i) => `<li><a href="#piece-${i + 1}"><span class="no">3.${i + 1}</span><span class="t">${tr.t}</span><span class="lead-dots"></span><span class="pg">${dur(tr)}</span></a></li>`).join("");
+
+function showCover(i) {
+  const back = front === coverA ? coverB : coverA;
+  back.onload = () => { back.classList.remove("back"); front.classList.add("back");
+    back.removeAttribute("aria-hidden"); front.setAttribute("aria-hidden", "true"); front = back; };
+  back.alt = "Painting for " + TRACKS[i].t + ": " + TRACKS[i].alt;
+  back.src = "covers/" + TRACKS[i].c + ".jpg";
+}
+function setButtons() { document.querySelectorAll('[data-act="toggle"]').forEach(b => b.textContent = audio.paused ? "▶" : "❚❚"); }
+function load(i, startAt, play) {
+  current = i;
+  audio.src = "audio/" + TRACKS[i].a + ".mp4";
+  [...list.children].forEach((r, k) => r.classList.toggle("playing", k === i));
+  $("nowTitle").textContent = num(i) + " " + TRACKS[i].t;
+  $("dockTitle").textContent = num(i) + " " + TRACKS[i].t;
+  showCover(i);
+  paintScrub(0);
+  const go = () => { if (startAt) audio.currentTime = startAt; if (play) audio.play().catch(() => setButtons()); };
+  if (audio.readyState >= 1) go(); else audio.addEventListener("loadedmetadata", go, { once: true });
+}
+function togglePlay() {
+  if (current < 0) { playAll = true; load(0, 0, true); return; }
+  audio.paused ? audio.play().catch(() => {}) : audio.pause();
+}
+const act = {
+  toggle: togglePlay,
+  next: () => { if (current < TRACKS.length - 1) load(current + 1, 0, true); },
+  prev: () => { if (current > 0 && audio.currentTime < 5) load(current - 1, 0, true); else audio.currentTime = 0; },
+};
+document.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => act[b.dataset.act]()));
+const pick = li => { const i = +li.dataset.i; if (current === i) togglePlay(); else { playAll = false; load(i, 0, true); } };
+list.addEventListener("click", e => { const li = e.target.closest("li"); if (li) pick(li); });
+list.addEventListener("keydown", e => { const li = e.target.closest("li"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(li); } });
+$("pieceList").addEventListener("click", e => {
+  const b = e.target.closest(".jump"); if (!b) return;
+  const i = +b.dataset.t, s = +b.dataset.s;
+  playAll = false;
+  if (current === i) { audio.currentTime = s; audio.play().catch(() => {}); } else load(i, s, true);
+});
+// the scrub lines (monitor and phone bar)
+const scrubs = [...document.querySelectorAll(".scrub")];
+let dragging = false;
+const paintScrub = f => scrubs.forEach(el => {
+  el.firstElementChild.style.width = "calc(" + (f * 100).toFixed(2) + "% - 2px)";
+  el.setAttribute("aria-valuenow", Math.round(f * 100));
+});
+const fracAt = (el, e) => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+function seekFrac(f) {
+  if (current < 0) {                       // nothing loaded yet: start the album and jump
+    playAll = true; load(0, 0, false);
+    audio.addEventListener("loadedmetadata", () => { audio.currentTime = f * audio.duration; audio.play().catch(() => {}); }, { once: true });
+    return;
+  }
+  if (audio.duration) { audio.currentTime = f * audio.duration; if (audio.paused) audio.play().catch(() => {}); }
+}
+scrubs.forEach(el => {
+  el.addEventListener("pointerdown", e => { dragging = true; el.focus({ preventScroll: true }); el.setPointerCapture(e.pointerId); paintScrub(fracAt(el, e)); e.preventDefault(); });
+  el.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const f = fracAt(el, e); paintScrub(f);
+    if (audio.duration) $("nowTime").textContent = fmt(f * audio.duration) + " / " + fmt(audio.duration);
+  });
+  el.addEventListener("pointerup", e => { if (!dragging) return; dragging = false; seekFrac(fracAt(el, e)); });
+  el.addEventListener("pointercancel", () => { dragging = false; });
+  el.addEventListener("keydown", e => {
+    if (!audio.duration) return;
+    if (e.key === "ArrowRight") audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+    else if (e.key === "ArrowLeft") audio.currentTime = Math.max(0, audio.currentTime - 5);
+    else if (e.key === "Home") audio.currentTime = 0;
+    else if (e.key === "End") audio.currentTime = Math.max(0, audio.duration - 1);
+    else return;
+    e.preventDefault();
+  });
+});
+audio.addEventListener("play", setButtons);
+audio.addEventListener("pause", setButtons);
+audio.addEventListener("timeupdate", () => {
+  if (dragging) return;
+  $("nowTime").textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+  paintScrub(audio.duration ? audio.currentTime / audio.duration : 0);
+});
+audio.addEventListener("ended", () => { if (playAll && current < TRACKS.length - 1) load(current + 1, 0, true); else setButtons(); });
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !["INPUT", "TEXTAREA", "BUTTON", "AUDIO", "A", "LI"].includes(document.activeElement.tagName)
+      && document.activeElement.id !== "coverBox" && !document.getElementById("lightbox").open) { e.preventDefault(); togglePlay(); }
+});
+// enlarged paintings: 0 = the album cover, 1-6 = the pieces; arrows step through all seven
+const PICS = [{ src: "cover.jpg", cap: "Fire Carried Far", alt: $("coverA").alt }]
+  .concat(TRACKS.map((tr, i) => ({ src: "covers/" + tr.c + ".jpg", cap: num(i) + " " + tr.t, alt: "Painting for " + tr.t + ": " + tr.alt })));
+const lb = $("lightbox");
+let pic = 0, opener = null;
+function showPic(k) { pic = (k + PICS.length) % PICS.length; $("lbImg").src = PICS[pic].src; $("lbImg").alt = PICS[pic].alt; $("lbCap").textContent = PICS[pic].cap; }
+function openPic(k, from) { opener = from || null; showPic(k); if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); $("lbClose").focus(); }
+function closePic() { if (lb.close) lb.close(); else lb.removeAttribute("open"); }
+lb.addEventListener("close", () => { if (opener) opener.focus(); });
+$("lbClose").addEventListener("click", closePic);
+$("lbPrev").addEventListener("click", () => showPic(pic - 1));
+$("lbNext").addEventListener("click", () => showPic(pic + 1));
+lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("cap")) closePic(); });
+lb.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { showPic(pic - 1); e.preventDefault(); }
+  if (e.key === "ArrowRight") { showPic(pic + 1); e.preventDefault(); }
+});
+const coverBox = $("coverBox");
+const coverPic = () => current >= 0 ? current + 1 : 0;
+coverBox.addEventListener("click", () => openPic(coverPic(), coverBox));
+coverBox.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPic(coverPic(), coverBox); } });
+$("pieceList").addEventListener("click", e => { const z = e.target.closest(".zoom"); if (z) openPic(+z.dataset.z, z); });
+
+// narrow screens: show the dock once the controls in the monitor have scrolled out of view
+const dock = $("dock");
+const io = new IntersectionObserver(([en]) => {
+  const show = !en.isIntersecting && en.boundingClientRect.top < 0;
+  dock.classList.toggle("show", show);
+  dock.setAttribute("aria-hidden", String(!show));
+  dock.querySelectorAll("button, .scrub").forEach(b => b.tabIndex = show ? 0 : -1);
+});
+io.observe($("now"));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services · Balázs Nagy</title>
+<meta name="description" content="Services by Balázs Nagy: understanding a system, screen reviews, operator screens, style guides built into Phoebus, ongoing design support.">
+<script>
+/* Theme before first paint. Dark is the default; light only if the visitor chose it. */
+(function(){try{if(localStorage.getItem('senses-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Bold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Medium.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Services · Balázs Nagy">
+<meta property="og:description" content="Services by Balázs Nagy: understanding a system, screen reviews, operator screens, style guides built into Phoebus, ongoing design support.">
+<meta property="og:image" content="assets/og-home.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="status mono" data-block="masthead">
+  <div class="wrap">
+    <a class="who" href="index.html"><img class="mark" src="assets/senses-mark.png" width="24" height="24" alt=""><span>Balázs Nagy</span></a>
+    <nav aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="ess.html">Process</a>
+      <a href="services.html" aria-current="page">Services</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="cta" href="contact.html">Contact</a>
+  </div>
+</header>
+<button class="theme float" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="track" aria-hidden="true"></span></button>
+<main id="main">
+
+<div class="page-head grid main-head with-side" data-block="page-head">
+    <h1>Services</h1>
+    <p class="claim">Three kinds of design work for teams that build operator screens, at labs that run EPICS and Phoebus and on other control systems.</p>
+</div>
+
+<div class="article grid" data-block="article">
+
+  <nav class="contents" data-block="contents" aria-label="On this page">
+    <p class="label soft">On this page</p>
+    <ol>
+        <li><a href="#for-a-team">What I can do for a team</a>
+          <ol>
+            <li><a href="#tier-start">System study or screen review</a></li>
+            <li><a href="#tier-screens">New screens and redesigns</a></li>
+            <li><a href="#tier-standard">Style guide and design support</a></li>
+          </ol>
+        </li>
+        <li><a href="#ai">How I use AI</a></li>
+        <li><a href="#custom">A combination for your team</a></li>
+    </ol>
+  </nav>
+
+  <div class="text" data-block="text">
+
+      <section id="for-a-team">
+        <h2>What I can do for a team</h2>
+        <p>I work for two kinds of teams: labs that run EPICS and Phoebus, and teams on other control systems. The work comes in three kinds, listed from the smallest to the largest.</p>
+
+        <div class="svc">
+          <div class="svc-name">
+            <span class="pips" role="img" aria-label="Size of the engagement: 1 of 3"><i></i><i class="off"></i><i class="off"></i></span>
+            <h3 id="tier-start">System study or screen review</h3>
+            <p class="svc-promise">A small first step: I study one system, or review its screens.</p>
+            <p>For a study, I read the system's documentation (the specification, the P&amp;IDs, the PV list and the screens that exist today) and interview the people who own and use it. For a review, I go through the existing screens for what an operator can see, what misleads and what slows them down, including how alarms are shown. You choose one; either is small and easy to approve.</p>
+            <p class="svc-terms mono">Fixed price, agreed before the work starts<br>For EPICS and Phoebus labs, and teams on other control systems</p>
+            <p class="svc-proof"><span class="label">Proof</span> <a href="loki.html">The LoKI instrument screens</a></p>
+            <a class="pill sm outline" href="mailto:balazs@senses.hu?subject=System%20study%20or%20screen%20review">Ask about this</a>
+          </div>
+          <div class="svc-box">
+            <p class="label">You receive</p>
+            <p class="svc-sub" id="offer-understanding">With a system study</p>
+            <ul><li>A written description of the system</li><li>The open questions</li><li>The logic of the screen: what is primary, what is secondary, and how people move between screens</li></ul>
+            <p class="svc-sub" id="offer-reviews">With a screen review</p>
+            <ul><li>The findings, ranked by risk</li><li>A fix for each finding</li><li>A redesign of the worst screen</li></ul>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="svc-name">
+            <span class="pips" role="img" aria-label="Size of the engagement: 2 of 3"><i></i><i></i><i class="off"></i></span>
+            <h3 id="tier-screens">New screens and redesigns</h3>
+            <p class="svc-promise">I design operator screens, including overviews and how alarms are shown.</p>
+            <p>This covers new screens and redesigns of the ones you have, including overview screens and how alarms are shown on them. Labs on EPICS and Phoebus receive display files they can run. Teams on other control systems receive the concept and mockups.</p>
+            <p class="svc-terms mono">By the day<br>For EPICS and Phoebus labs, and teams on other control systems</p>
+            <p class="svc-proof"><span class="label">Proof</span> <a href="ess.html">How an OPI is made at ESS</a> <a href="alarm-area-panel.html">The Alarm Area Panel</a></p>
+            <a class="pill sm outline" href="mailto:balazs@senses.hu?subject=New%20screens%20and%20redesigns">Ask about this</a>
+          </div>
+          <div class="svc-box" id="offer-screens">
+            <p class="label">You receive</p>
+            <ul><li>For EPICS and Phoebus labs: working CS-Studio Phoebus display files <code>.bob</code>, so the integrator only connects the PVs</li><li>For other control systems: the concept and mockups</li><li>With each screen: a handover note that lists what was checked, the open questions and the next steps</li></ul>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="svc-name">
+            <span class="pips" role="img" aria-label="Size of the engagement: 3 of 3"><i></i><i></i><i></i></span>
+            <h3 id="tier-standard">Style guide and design support</h3>
+            <p class="svc-promise">I build a style guide into Phoebus, then design each new screen.</p>
+            <p>First I build the style guide into Phoebus, so a new screen starts out correct and the checking script finds what breaks the rules. After that I join the work whenever a new screen is planned, and each screen arrives as working display files.</p>
+            <p class="svc-terms mono">Monthly retainer, a set number of days a month<br>For EPICS and Phoebus labs</p>
+            <p class="svc-proof"><span class="label">Proof</span> <a href="ess.html#role">The ESS style guide</a> <a href="ess.html">How an OPI is made at ESS</a></p>
+            <a class="pill sm outline" href="mailto:balazs@senses.hu?subject=Style%20guide%20and%20design%20support">Ask about this</a>
+          </div>
+          <div class="svc-box">
+            <p class="label">You receive</p>
+            <p class="svc-sub" id="offer-style-guide">The style guide, built into Phoebus</p>
+            <ul><li>Named colours and fonts <code>.def</code></li><li>Default widget classes, in a class file</li><li>A sample screen that shows how to use groups, LEDs and other parts</li><li>A script that checks every new display file against the rules</li></ul>
+            <p class="svc-sub" id="offer-support">Ongoing design support</p>
+            <ul><li>A designer from the start of every new screen</li><li>Each screen delivered as working display files</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="ai">
+        <h2>How I use AI</h2>
+        <p>I use AI to read a system's documentation faster: specifications, P&amp;IDs, PV lists and the screens that exist today. It helps me understand the system and prepare better questions for the people who own it.</p>
+        <p>It does not decide what a screen shows. Every PV on a screen comes from the system's own PV list and is checked with the integrator. Repetitive parts of the display files are written by my own scripts from the agreed layout, and checked like everything else. Every screen is reviewed with the system owner and tested with real or simulated PVs before handover.</p>
+        <p>Your documentation stays where your organisation allows it: I work with the tools and access rules you approve.</p>
+      </section>
+
+      <section id="custom">
+        <h2>A combination for your team</h2>
+        <div class="custom-box">
+          <p>If none of the three fits on its own, we start with a call. After it I put together the combination your team needs and send it as one proposal. For other control systems, it can include the style guide as a specification.</p>
+          <p class="first-call">There is no charge for the first call. Prices on request.</p>
+        </div>
+      </section>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="footer callfoot" data-block="footer">
+  <div class="wrap">
+    <section class="callbox" aria-labelledby="call-title">
+      <div class="cb-text">
+        <h2 class="cb-head" id="call-title">Start with<br>a call</h2>
+        <p class="cb-say">Call me about your operator screens, or write first and we will agree a time.</p>
+        <div class="keys"><a class="key go" href="tel:+46703078672" aria-label="Call +46 70 307 86 72">+46 70 307 86 72</a><a class="key" href="mailto:balazs@senses.hu?subject=Operator%20screens&amp;body=System%3A%20%0D%0AControl%20system%20(EPICS%20and%20Phoebus%2C%20or%20other)%3A%20%0D%0AScreens%20you%20need%20(new%2C%20or%20a%20redesign)%3A%20%0D%0AGood%20times%20for%20a%20call%3A%20%0D%0A" aria-label="Email balazs@senses.hu">balazs@senses.hu</a></div>
+        <p class="cb-more"><a href="contact.html">CV, LinkedIn and all contact details</a></p>
+      </div>
+      <div class="cb-field" aria-hidden="true"><i></i></div>
+    </section>
+    <div class="base mono">
+      <span>Balázs Nagy · Senses · Lund, Sweden</span>
+      <nav></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  if (!btn) return;
+  function set(theme, keep) {
+    root.setAttribute('data-theme', theme);
+    var t = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'; btn.setAttribute('aria-label', t); btn.title = t;
+    if (keep) { try { localStorage.setItem('senses-theme', theme); } catch (e) {} }
+  }
+  set(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  btn.addEventListener('click', function () {
+    set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+})();
+</script>
+</body>
+</html>

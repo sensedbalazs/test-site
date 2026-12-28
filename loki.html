@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoKI instrument screens · Balázs Nagy</title>
+<meta name="description" content="Case study: operator screens for the LoKI neutron instrument at the European Spallation Source.">
+<script>
+/* Theme before first paint. Dark is the default; light only if the visitor chose it. */
+(function(){try{if(localStorage.getItem('senses-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Bold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Medium.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="LoKI instrument screens · Balázs Nagy">
+<meta property="og:description" content="Case study: operator screens for the LoKI neutron instrument at the European Spallation Source.">
+<meta property="og:image" content="assets/og-loki.jpg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="status mono" data-block="masthead">
+  <div class="wrap">
+    <a class="who" href="index.html"><img class="mark" src="assets/senses-mark.png" width="24" height="24" alt=""><span>Balázs Nagy</span></a>
+    <nav aria-label="Main">
+      <a href="work.html" aria-current="true">Work</a>
+      <a href="ess.html">Process</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="cta" href="contact.html">Contact</a>
+  </div>
+</header>
+<button class="theme float" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="track" aria-hidden="true"></span></button>
+<main id="main">
+
+<div class="page-head grid has-result with-hero" data-block="page-head">
+    <p class="where small"><a href="work.html">Work</a> / LoKI instrument screens</p>
+    <h1>LoKI instrument screens</h1>
+    <p class="claim">Operator screens for a neutron instrument at the European Spallation Source.</p>
+    <div class="result" data-block="promise">
+      <p class="label">In this case study</p>
+      <p class="said">Why one crowded screen became two views, why grey is normal and an icon's place on the line means in or out of the beam, and how the screens were tested before the real signals existed.</p>
+    </div>
+    <dl class="facts five" data-block="facts">
+      <div><dt class="label">Client</dt><dd>European Spallation Source</dd></div>
+      <div><dt class="label">Years</dt><dd>2026</dd></div>
+      <div class="w3"><dt class="label">Role</dt><dd>Senior HMI and Operator Interface Designer</dd></div>
+      <div><dt class="label">Team</dt><dd>With the system owner and the integrator</dd></div>
+      <div class="w3"><dt class="label">Tools</dt><dd>CS-Studio (Phoebus), EPICS, Figma, Python</dd></div>
+    </dl>
+</div>
+
+<div class="hero-band" data-block="hero">
+  <img src="assets/hero-loki.jpg" width="1600" height="900" alt="The LoKI synoptic view on a large monitor, on a deep blue ground, with the summary view on a second monitor behind. Lifted out: the beamstop in alarm, red, BS3 in at 1250 millimetres, and the Sample Cave status, vacuum cleared and cave door open, both yellow" fetchpriority="high">
+</div>
+
+<div class="grid after-hero">
+    <div class="proof one" data-block="proof">
+        <figure>
+          <a href="#what"><img src="assets/loki-proof.png" width="1330" height="800" alt="The LoKI synoptic view: five grey panels along the beam line, each device an icon with its name, status word and value. Two bars under the Sample Cave are yellow and one beamstop icon is red."></a>
+          <figcaption class="small soft">The synoptic view with test values: grey is normal, the vented sample cave and its open door are yellow, and the beamstop in alarm is the only red.</figcaption>
+        </figure>
+    </div>
+</div>
+
+<div class="article grid" data-block="article">
+
+  <nav class="contents" data-block="contents" aria-label="On this page">
+    <p class="label soft">On this page</p>
+    <ol>
+        <li><a href="#context">Context</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">From one screen to two views</a>
+          <ol>
+            <li><a href="#original">The original, whole</a></li>
+            <li><a href="#split">The split</a></li>
+            <li><a href="#pairs">The same thing, before and after</a></li>
+          </ol>
+        </li>
+        <li><a href="#testing">Testing before the signals exist</a></li>
+        <li><a href="#result">Result</a></li>
+    </ol>
+  </nav>
+
+  <div class="text" data-block="text">
+
+      <section id="context">
+        <h2>Context</h2>
+        <p class="lead">LoKI is one of the neutron instruments at ESS. An instrument is a long line of devices: choppers, slits, shutters, a sample position and detectors. The scientists and operators who run it need to see the state of the whole line before and during an experiment.</p>
+        <p>In March 2026 LoKI passed its safety readiness review and was declared ready to receive neutrons. ESS expects its first neutrons in early 2027.</p>
+        <figure>
+          <a href="assets/ess-photo-loki-cave.jpg"><img src="assets/ess-photo-loki-cave.jpg" width="2000" height="1457" loading="lazy" alt="The LoKI instrument cave at ESS: shielding walls, a yellow crane, orange cabinets and equipment on two levels"></a>
+          <figcaption class="small soft">The LoKI cave at ESS, March 2026. Photo: ESS</figcaption>
+        </figure>
+      </section>
+
+      <section id="role">
+        <h2>My role</h2>
+        <p>I researched the instrument, designed the screens, drew the icons and prepared the .bob files, working with the system owner and the integrator.</p>
+        <p>I started by interviewing both. I asked for the documentation: the drawings, the photos of the devices and how they connect.</p>
+      </section>
+
+      <section id="problem">
+        <h2>Problem</h2>
+        <p>The system owner had built a status screen for herself, and asked me for a better one. It was one dense screen. A strip at the top drew the beam line as red and green blocks. Below it, panels held every reading of the instrument. There was no shared rule for what a colour meant, so reading it depended on who was looking.</p>
+        <p>The instrument needed a screen that answers two questions: is the instrument ready, and if not, where is the problem? From the start, the design also had to work for other instruments, such as DREAM and BIFROST.</p>
+      </section>
+
+      <section id="what">
+        <h2>From one screen to two views</h2>
+        <p>I started with mockups of a main screen and nine sub-screens. The work ended somewhere simpler. I separated the two halves of the original screen. The drawing of the beam line became the LoKI Synoptic View. The device summaries became the LoKI Summary PV View.</p>
+
+        <h3 id="original">The original, whole</h3>
+        <figure>
+          <a href="assets/loki-original-screen.webp"><img src="assets/loki-original-screen.webp" width="2000" height="1403" loading="lazy" alt="The original LoKI Instrument Status screen: a strip at the top draws the beam line as red and green blocks with labels on lines, and below it eleven packed panels of readings, most of them with a red light"></a>
+          <figcaption class="small soft">The original screen, built by the system owner: the beam line on top, every reading below.</figcaption>
+        </figure>
+        <ol>
+          <li>The strip at the top draws the beam line through its five areas: Monolith, Bunker, Collimation, Sample Cave and Detector Tank. Each device is a block, with its name on a line above it.</li>
+          <li>The panels below hold every reading: shutters, vacuum, choppers, collimation, beam monitors, the sample cave, temperatures and the three detector banks.</li>
+          <li>Red is everywhere. To the system owner it meant that something needed her attention, but which red mattered she knew from experience only. No label on the screen said so. A red light next to a chopper was not an alarm: it showed that the chopper was not turning.</li>
+          <li>The purple dashed fields are signals with no connection. Phoebus draws a dashed purple border round a field whose signal is disconnected.</li>
+          <li>Nothing says where to look first.</li>
+        </ol>
+
+        <h3 id="split">The split</h3>
+        <p>The original did two jobs on one screen. I gave each job its own view. Both views have the same bar at the top, with the accelerator and PSS status, and the same navigation on the left. The navigation switches between the two views and opens the screens the equipment groups already have.</p>
+        <figure>
+          <a href="assets/loki-synoptic-view.webp"><img src="assets/loki-synoptic-view.webp" width="2000" height="963" loading="lazy" alt="The LoKI Synoptic View: five grey panels along the beam line, folded into two rows, each device an icon with its name above it. Two bars under the Sample Cave are yellow, one slit is yellow and one beamstop is red. A status bar is at the top and the navigation is on the left."></a>
+          <figcaption class="small soft">The LoKI Synoptic View. In this screenshot the word Value stands where each device shows its status word.</figcaption>
+        </figure>
+        <p>The Synoptic View answers one question: is the instrument ready, and if not, where is the problem? It draws the instrument along the beam, in its five areas. The line is folded into two rows. I drew twelve device icons for it. Each has six states: default, off, minor alarm, major alarm, disconnected and invalid. Several devices needed a moving state. I made it a small badge that any icon can carry, not a new drawing for each device. Other badges show waiting, ramping and high voltage.</p>
+        <figure>
+          <a href="assets/loki-summary-view.webp"><img src="assets/loki-summary-view.webp" width="2000" height="963" loading="lazy" alt="The LoKI Summary PV View: eleven grey cards of readings, from Vacuum Systems Status to Sample Holder, with grey lights next to the values. The same status bar and navigation as the Synoptic View."></a>
+          <figcaption class="small soft">The LoKI Summary PV View, with test values.</figcaption>
+        </figure>
+        <p>The Summary PV View answers the other question: what exactly is the value? It takes the readings of the original's panels and sets them out as eleven cards. The content of the nine sub-screens is on these cards too. The content of the summary view is still being agreed with the instrument team.</p>
+
+        <h3 id="pairs">The same thing, before and after</h3>
+        <p>Three parts of the instrument, cut from the old screen and from the new views.</p>
+
+        <p>The end of the beam line: Sample Cave and Detector Tank.</p>
+        <figure class="own">
+          <a href="assets/loki-v2-line-before-b.png"><img src="assets/loki-v2-line-before-b.png" width="566" height="300" loading="lazy" alt="Sample Cave and Detector Tank on the original strip: red blocks on one line with labels on lines above them, four separate beamstop blocks, and bars reading Cleared and Door Closed in red and Set in green"></a>
+          <figcaption class="small soft">Before: every device is a block on the line, and almost every block is red. The beamstops are four blocks.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/loki-decision-3-after.png"><img src="assets/loki-decision-3-after.png" width="1150" height="390" loading="lazy" alt="Sample Cave and Detector Tank in the Synoptic View: grey icons on and below the line, a status word under each name, yellow bars reading Vacuum: Cleared and Cave Door: Open, grey bars for the other doors, and one red beamstop"></a>
+          <figcaption class="small soft">After: an icon on the line is in the beam, an icon off the line is out of it. The four beamstops are one box, with a word that names the one in the beam. The words are the ones the signals really have, and each door has its own bar.</figcaption>
+        </figure>
+        <p>One rule holds in both views. Normal is grey. Colour appears only when something is wrong: yellow for a minor alarm, red for a major alarm, purple for disconnected or invalid. The rule is written on the screen, in a legend. A vented cave is Cleared and yellow, not red, because venting is done on purpose.</p>
+        <p>The system owner asked whether the default could be green. I proposed to keep grey: if every normal device is green, nothing is left to catch the eye. She agreed.</p>
+
+        <p>The four choppers.</p>
+        <div class="duo own">
+        <figure class="own">
+          <a href="assets/loki-decision-4-before.png"><img src="assets/loki-decision-4-before.png" width="338" height="500" loading="lazy" alt="The chopper panel of the original screen: four choppers stacked as separate groups of fields, each with a red light, two of them with purple dashed fields"></a>
+          <figcaption class="small soft">Before: four choppers, four groups of fields, each with a red light. To compare two choppers, the eye has to jump between groups.</figcaption>
+        </figure>
+        <figure class="own">
+          <a href="assets/loki-decision-4-after.png"><img src="assets/loki-decision-4-after.png" width="570" height="405" loading="lazy" alt="The chopper card of the Summary PV View: one table with a column for each of the four choppers and rows for state, speed, rotation, levitation, alarm and vacuum"></a>
+          <figcaption class="small soft">After: the four choppers are the columns of one table, so the same reading is always on the same row. The three slits are set out the same way. Test values.</figcaption>
+        </figure>
+        </div>
+
+        <p>The detector banks.</p>
+        <figure class="own">
+          <a href="assets/loki-v2-detectors-before.png"><img src="assets/loki-v2-detectors-before.png" width="742" height="646" loading="lazy" alt="The Detector CAEN panel of the original screen: five tables for the front, middle and rear detector banks, each row a module with a red light and the word Off for high and low voltage, and a note that explains the colours of the rear bank"></a>
+          <figcaption class="small soft">Before: a red light and the word Off for every module. The note in the corner explains the red of the rear bank: the high voltage is below 60 V. Off, not broken.</figcaption>
+        </figure>
+        <figure class="own">
+          <a href="assets/loki-v2-detectors-after.png"><img src="assets/loki-v2-detectors-after.png" width="892" height="312" loading="lazy" alt="The Detector CAEN card of the Summary PV View: for each bank a row of grey lights for high voltage and a row for low voltage, one light for each module, and the rear bank voltages as fourteen bars"></a>
+          <figcaption class="small soft">After: one light for each module, in one row for each bank, grey when normal. The voltages of the rear bank are bars. Test values. Still to do: the original names each module twice, by its ESS and its ISIS number (M1 / M31). The card counts only 1, 2, 3, so the module numbers still have to come in.</figcaption>
+        </figure>
+      </section>
+
+      <section id="testing">
+        <h2>Testing before the signals exist</h2>
+        <p>The instrument is not running yet, so there is no real signal to look at. Some things have to be simulated. I built a test panel for that. On it the system owner can set the position, status word, colour and badge of each device by hand, and see how the .bob screens look and behave. She used it to test my icons in every state.</p>
+        <figure>
+          <a href="assets/loki-decision-5.png"><img src="assets/loki-decision-5.png" width="1119" height="910" loading="lazy" alt="The test controls screen: a table of the 25 devices with drop-down lists for position, status, colour and badge, and a value field"></a>
+          <figcaption class="small soft">The test panel: position, status word, colour and badge of each of the 25 devices can be set by hand.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/loki-decision-2.png"><img src="assets/loki-decision-2.png" width="976" height="361" loading="lazy" alt="A sheet of the twelve device icons in twelve columns, each drawn in its positions and in six rows of colour: grey, dashed grey, yellow, red, dark purple and light purple"></a>
+          <figcaption class="small soft">The components I made for the Synoptic View: twelve device icons, each in its positions and its six states, from default grey to light purple for invalid.</figcaption>
+        </figure>
+        <p>A Python script builds the .bob files from the Figma layout. I used AI to generate test .bob files, to check that the device screens hold up in every combination.</p>
+        <p>At first, testing ran through one convoluted embedded screen that held every device on the beam line. Now each device group, such as the shutters and the choppers, has its own type of embedded screen. The work went through 21 versions. On 9 December 2026 I saw every device family in every position it has, with every signal connected and no broken link.</p>
+      </section>
+
+      <section id="result">
+        <h2>Result</h2>
+        <p>The synoptic and summary views run in Phoebus on placeholder signals. I am handing them over at the end of 2026, and the integrator will connect the real signals.</p>
+        <p>A table in the package lists every placeholder, with a column for the real signal. The embedded device screens are made to be used again on the next instruments.</p>
+        <p>One thing is left for a second version. The original showed what needed attention only to someone who already knew. The new screens show alarms, but which states call for the system owner's attention still has to be agreed and written on the screen.</p>
+      </section>
+      <p class="tags" data-block="services" aria-label="Services in this case"><a class="pill outline sm" href="services.html#offer-understanding">Understanding the system</a> <a class="pill outline sm" href="services.html#offer-screens">Operator screens</a></p>
+
+
+  </div>
+</div>
+
+</main>
+
+<section class="end grid" data-block="end">
+  <div class="rule"></div>
+  <div class="next" data-block="next-case">
+    <p class="label">Next case study</p>
+    <h2>Alarm Area Panel</h2>
+    <p class="more"><a class="go" data-block="onward-button" href="alarm-area-panel.html">Read the case study</a></p>
+  </div>
+</section>
+
+<footer class="footer callfoot" data-block="footer">
+  <div class="wrap">
+    <section class="callbox" aria-labelledby="call-title">
+      <div class="cb-text">
+        <h2 class="cb-head" id="call-title">Start with<br>a call</h2>
+        <p class="cb-say">Call me about your operator screens, or write first and we will agree a time.</p>
+        <div class="keys"><a class="key go" href="tel:+46703078672" aria-label="Call +46 70 307 86 72">+46 70 307 86 72</a><a class="key" href="mailto:balazs@senses.hu?subject=Operator%20screens&amp;body=System%3A%20%0D%0AControl%20system%20(EPICS%20and%20Phoebus%2C%20or%20other)%3A%20%0D%0AScreens%20you%20need%20(new%2C%20or%20a%20redesign)%3A%20%0D%0AGood%20times%20for%20a%20call%3A%20%0D%0A" aria-label="Email balazs@senses.hu">balazs@senses.hu</a></div>
+        <p class="cb-more"><a href="contact.html">CV, LinkedIn and all contact details</a></p>
+      </div>
+      <div class="cb-field" aria-hidden="true"><i></i></div>
+    </section>
+    <div class="base mono">
+      <span>Balázs Nagy · Senses · Lund, Sweden</span>
+      <nav></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  if (!btn) return;
+  function set(theme, keep) {
+    root.setAttribute('data-theme', theme);
+    var t = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'; btn.setAttribute('aria-label', t); btn.title = t;
+    if (keep) { try { localStorage.setItem('senses-theme', theme); } catch (e) {} }
+  }
+  set(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  btn.addEventListener('click', function () {
+    set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specimen · Senses 2027</title>
+<meta name="description" content="The live design settings of the Senses site.">
+<script>
+/* Theme before first paint. Dark is the default; light only if the visitor chose it. */
+(function(){try{if(localStorage.getItem('senses-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Bold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Medium.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Specimen · Senses 2027">
+<meta property="og:description" content="The live design settings of the Senses site.">
+<meta property="og:image" content="assets/og-home.png">
+<link rel="stylesheet" href="site.css">
+<meta name="robots" content="noindex">
+<style>
+  /* styles for the specimen page only */
+  .sp { margin-top: var(--space-section); row-gap: var(--space-inside); }
+  .sp-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; padding: var(--space-row) 0; border-bottom: var(--rule-light); }
+  .sp-row > .sp-name { grid-column: 1 / 4; }
+  .sp-row > .sp-show { grid-column: 4 / -1; min-width: 0; }
+  .sp-name code, .sp-show code { font: var(--size-small)/var(--line-small) var(--mono); }
+  .sp-name p { margin: 0; }
+  .sp-sample { margin: 0; }
+  .sp-swatch { display: inline-block; width: 96px; height: 56px; border: var(--rule-light); vertical-align: middle; margin-right: 16px; }
+  .sp-bar { height: 16px; background: var(--ink); }
+  .sp-rule { height: 0; margin-top: 10px; }
+  .sp-cols { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+  .sp-cols > div { background: rgba(20, 20, 20, 0.07); padding: 8px 0; text-align: center; font: var(--size-small)/1 var(--mono); }
+  .sp-axis { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; margin-top: 8px; }
+  .sp-axis > div { background: rgba(20, 20, 20, 0.07); padding: 12px; font-size: var(--size-small); line-height: var(--line-small); }
+  .sp-live { font: var(--size-small)/var(--line-small) var(--mono); color: var(--soft); }
+  .sp-blocks a { margin-right: 12px; }
+  @media (max-width: 1023px) { .sp-cols > div:nth-child(n+9) { display: none; } }
+  @media (max-width: 599px) {
+    .sp-cols > div:nth-child(n+5) { display: none; }
+    .sp-row > .sp-name, .sp-row > .sp-show { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="status mono" data-block="masthead">
+  <div class="wrap">
+    <a class="who" href="index.html"><img class="mark" src="assets/senses-mark.png" width="24" height="24" alt=""><span>Balázs Nagy</span></a>
+    <nav aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="ess.html">Process</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="cta" href="contact.html">Contact</a>
+  </div>
+</header>
+<button class="theme float" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="track" aria-hidden="true"></span></button>
+<main id="main">
+
+<div class="page-head grid" data-block="page-head">
+    <h1>Specimen</h1>
+    <p class="claim">The live settings of site.css: type, colour, grid, spacing, buttons and links, and every block. Written by tools/build.py from site.css, so it always matches. Not in the menu.</p>
+    <p class="small soft" style="grid-column: 1 / -1">Window <span data-window></span>. The values marked “now” are what this width uses.</p>
+</div>
+
+<section class="section sp grid">
+  <div class="section-label"><h2>Type scale</h2></div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>display</code></p><p class="small soft">legacy Home headline</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-display); font-weight: var(--weight-regular); line-height: var(--line-display); letter-spacing: var(--track-display)" data-px>The quick brown fox</p>
+      <p class="sp-live">--size-display: clamp(3rem, 6.4vw, 5.5rem) · --line-display: 0.98 · --track-display: -0.035em · regular · <span data-size></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>title</code></p><p class="small soft">page titles: condensed capitals</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-title); font-weight: var(--weight-strong); line-height: var(--line-title); letter-spacing: var(--track-title)" data-px>Operator screens that stay calm</p>
+      <p class="sp-live">--size-title: clamp(3rem, 7.4vw, 7.5rem) · --line-title: 0.88 · --track-title: -0.012em · strong · <span data-size></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>heading</code></p><p class="small soft">case study titles, Writing row titles, headings in text, next titles: condensed capitals</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-heading); font-weight: var(--weight-strong); line-height: var(--line-heading); letter-spacing: var(--track-heading)" data-px>How an OPI is made at ESS</p>
+      <p class="sp-live">--size-heading: clamp(1.7rem, 2.5vw, 2.35rem) · --line-heading: 1 · --track-heading: 0.003em · strong · <span data-size></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>lead</code></p><p class="small soft">claims, results, first paragraphs, statements</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-lead); font-weight: var(--weight-regular); line-height: var(--line-lead)" data-px>Grey is normal, and colour is kept for what needs an operator.</p>
+      <p class="sp-live">--size-lead: 1.3125rem · --line-lead: 1.45 · regular · <span data-size></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>subhead</code></p><p class="small soft">sub-headings, phone numbers</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-subhead); font-weight: var(--weight-regular); line-height: var(--line-subhead)" data-px>balazs@senses.hu</p>
+      <p class="sp-live">--size-subhead: 1.25rem · --line-subhead: 1.3 · regular · <span data-size></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>body</code></p><p class="small soft">running text</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-body); font-weight: var(--weight-regular); line-height: var(--line-body)" data-px>Running text: every state is a grey dot, and the three highlighted columns are the only fault. Lines stay at about 68 characters.</p>
+      <p class="sp-live">--size-body: 1.125rem · --line-body: 1.6 · regular · <span data-size></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>fact</code></p><p class="small soft">facts, tables</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-fact); font-weight: var(--weight-regular); line-height: var(--line-fact)" data-px>Client · European Spallation Source</p>
+      <p class="sp-live">--size-fact: 1rem · --line-fact: 1.45 · regular · <span data-size></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>small</code></p><p class="small soft">captions, dates, contents</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-small); font-weight: var(--weight-regular); line-height: var(--line-small)" data-px>Captions, dates, the footer, contents</p>
+      <p class="sp-live">--size-small: 0.9375rem · --line-small: 1.45 · regular · <span data-size></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>label</code></p><p class="small soft">labels: Plex Mono capitals, tracked (12.5 px, as on Home)</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-label); font-weight: var(--weight-strong); letter-spacing: var(--track-label); text-transform: uppercase" data-px>Next case study</p>
+      <p class="sp-live">--size-label: 0.78125rem · --track-label: 0.08em · strong · <span data-size></span></p></div>
+  </div>
+</section>
+
+<section class="section sp grid">
+  <div class="section-label"><h2>Families and weights</h2></div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--sans</code></p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-family: var(--sans)">IBM Plex: Operator interface 0123456789</p><p class="sp-live">--sans: &quot;IBM Plex Sans&quot;, system-ui, &quot;Helvetica Neue&quot;, Arial, sans-serif · now <span data-token="--sans"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--mono</code></p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-family: var(--mono)">IBM Plex: Operator interface 0123456789</p><p class="sp-live">--mono: &quot;IBM Plex Mono&quot;, ui-monospace, Menlo, Consolas, monospace · now <span data-token="--mono"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--cond</code></p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-family: var(--cond)">IBM Plex: Operator interface 0123456789</p><p class="sp-live">--cond: &quot;IBM Plex Sans Condensed&quot;, &quot;Arial Narrow&quot;, Arial, sans-serif · now <span data-token="--cond"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--weight-regular</code></p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-weight: var(--weight-regular); font-size: var(--size-subhead)">Alarm Area Panel</p><p class="sp-live">--weight-regular: 400 · now <span data-token="--weight-regular"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--weight-medium</code></p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-weight: var(--weight-medium); font-size: var(--size-subhead)">Alarm Area Panel</p><p class="sp-live">--weight-medium: 500 · now <span data-token="--weight-medium"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--weight-strong</code></p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-weight: var(--weight-strong); font-size: var(--size-subhead)">Alarm Area Panel</p><p class="sp-live">--weight-strong: 600 · now <span data-token="--weight-strong"></span></p></div>
+  </div>
+</section>
+
+<section class="section sp grid">
+  <div class="section-label"><h2>Colour and rules</h2></div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--paper</code></p><p class="small soft">page background (set by the theme)</p></div>
+    <div class="sp-show"><span class="sp-swatch" style="background: var(--paper)"></span><span class="sp-live">var(--bg)</span></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--ink</code></p><p class="small soft">text</p></div>
+    <div class="sp-show"><span class="sp-swatch" style="background: var(--ink)"></span><span class="sp-live">var(--text)</span></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--soft</code></p><p class="small soft">secondary text: dates, captions, labels</p></div>
+    <div class="sp-show"><span class="sp-swatch" style="background: var(--soft)"></span><span class="sp-live">var(--dim)</span></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--hair</code></p><p class="small soft">light rules</p></div>
+    <div class="sp-show"><span class="sp-swatch" style="background: var(--hair)"></span><span class="sp-live">var(--line)</span></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--panel</code></p><p class="small soft">the quiet ground: facts band, image mats, the Contact panel</p></div>
+    <div class="sp-show"><span class="sp-swatch" style="background: var(--panel)"></span><span class="sp-live">var(--desk)</span></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--rule-strong</code></p><p class="small soft">step 136: no heavy rules; lines only between items of a list</p></div>
+    <div class="sp-show"><div class="sp-rule" style="border-top: var(--rule-strong)"></div><p class="sp-live">--rule-strong: 1px solid var(--line) · now <span data-token="--rule-strong"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--rule-light</code></p><p class="small soft">between rows, around panels</p></div>
+    <div class="sp-show"><div class="sp-rule" style="border-top: var(--rule-light)"></div><p class="sp-live">--rule-light: 1px solid var(--line) · now <span data-token="--rule-light"></span></p></div>
+  </div>
+</section>
+
+<section class="section sp grid">
+  <div class="section-label"><h2>Grid</h2></div>
+  <div class="sp-cols"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div></div>
+  <p class="small soft" style="grid-column: 1 / -1; margin: 0">The columns at this window width. 12 from 1024 px, 8 from 600 px, 4 below. The two axes below are drawn for 12 columns.</p>
+  <div class="sp-axis"><div style="grid-column: 1 / 5">List axis: text 1 to 4</div><div style="grid-column: 5 / 13">an image 5 to 12 (case rows on Home and Work)</div></div>
+  <div class="sp-axis"><div style="grid-column: 1 / 4">Reading axis: contents or a label 1 to 3</div><div style="grid-column: 4 / 10">text 4 to 9</div></div>
+  <div class="sp-axis"><div style="grid-column: 4 / 13">figures and tables 4 to 12</div></div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--columns</code></p></div>
+    <div class="sp-show"><p class="sp-live">--columns: 12 · now <span data-token="--columns"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--edge</code></p><p class="small soft">page margin, as on Home</p></div>
+    <div class="sp-show"><p class="sp-live">--edge: clamp(16px, 3.2vw, 48px) · now <span data-token="--edge"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--gap</code></p><p class="small soft">column gap</p></div>
+    <div class="sp-show"><p class="sp-live">--gap: 20px · now <span data-token="--gap"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--page-max</code></p><p class="small soft">the page is never wider</p></div>
+    <div class="sp-show"><p class="sp-live">--page-max: 1520px · now <span data-token="--page-max"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--measure</code></p><p class="small soft">line length of long text: about 68 characters</p></div>
+    <div class="sp-show"><p class="sp-live">--measure: 38rem · now <span data-token="--measure"></span></p></div>
+  </div>
+</section>
+
+<section class="section sp grid">
+  <div class="section-label"><h2>Spacing</h2></div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--space-top</code></p><p class="small soft">under the top bar</p></div>
+    <div class="sp-show"><div class="sp-bar" style="width: var(--space-top)"></div><p class="sp-live">--space-top: clamp(40px, 5.6vw, 88px) · now <span data-token="--space-top"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--space-section</code></p><p class="small soft">between sections, before end blocks and the footer</p></div>
+    <div class="sp-show"><div class="sp-bar" style="width: var(--space-section)"></div><p class="sp-live">--space-section: clamp(64px, 8vw, 128px) · now <span data-token="--space-section"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--space-inside</code></p><p class="small soft">between blocks inside a section</p></div>
+    <div class="sp-show"><div class="sp-bar" style="width: var(--space-inside)"></div><p class="sp-live">--space-inside: clamp(28px, 3.4vw, 48px) · now <span data-token="--space-inside"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--space-row</code></p><p class="small soft">above and below one row in a list</p></div>
+    <div class="sp-show"><div class="sp-bar" style="width: var(--space-row)"></div><p class="sp-live">--space-row: 16px · now <span data-token="--space-row"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--space-under-rule</code></p><p class="small soft">from a rule to the text under it</p></div>
+    <div class="sp-show"><div class="sp-bar" style="width: var(--space-under-rule)"></div><p class="sp-live">--space-under-rule: 14px · now <span data-token="--space-under-rule"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--gap-links</code></p><p class="small soft">between links in one line</p></div>
+    <div class="sp-show"><div class="sp-bar" style="width: var(--gap-links)"></div><p class="sp-live">--gap-links: 28px · now <span data-token="--gap-links"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--bar</code></p><p class="small soft">height of the top bar, for sticky parts and jump targets</p></div>
+    <div class="sp-show"><div class="sp-bar" style="width: var(--bar)"></div><p class="sp-live">--bar: 53px · now <span data-token="--bar"></span></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>--mat</code></p><p class="small soft">the quiet frame around a screenshot</p></div>
+    <div class="sp-show"><div class="sp-bar" style="width: var(--mat)"></div><p class="sp-live">--mat: clamp(6px, 0.85vw, 14px) · now <span data-token="--mat"></span></p></div>
+  </div>
+</section>
+
+<section class="section sp grid">
+  <div class="section-label"><h2>Buttons and links</h2></div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>primary-button</code></p><p class="small soft">Primary. Filled ink. The action the site exists for: the CV. At most one per page.</p></div>
+    <div class="sp-show"><p class="more"><a data-block="primary-button" href="https://drive.google.com/file/d/1CbnQwhJSvX92oNw2S7tzEZLQ2V5YaI1R/view?usp=sharing">Download my CV</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>onward-button</code></p><p class="small soft">Secondary. Outlined, with the arrow. Onward to another page at the end of a section or page.</p></div>
+    <div class="sp-show"><p class="more"><a class="go" data-block="onward-button" href="work.html">All work</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>a.go</code></p><p class="small soft">Arrow link. Bold, one size. Inside rows and lists only.</p></div>
+    <div class="sp-show"><p class="sp-sample"><a class="go" href="ess.html">Read the case study</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>placement</code></p><p class="small soft">Where an action sits.</p></div>
+    <div class="sp-show"><p class="sp-sample">On the first column of the text it follows: column 1 on the list axis and in full-width rows, column 4 on the reading axis. Directly under that text, never in a side column. Two actions never stack: one row, the stronger first.</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>a</code></p><p class="small soft">A plain link: underlined, thicker on hover and on keyboard focus (step 81).</p></div>
+    <div class="sp-show"><p class="sp-sample"><a href="about.html">About me</a> and <a href="https://www.linkedin.com/in/balazsnagy">LinkedIn</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>h2 a</code></p><p class="small soft">A heading as a link (Next row, case rows).</p></div>
+    <div class="sp-show"><h2 style="margin: 0; font-size: var(--size-heading); line-height: var(--line-heading); letter-spacing: var(--track-heading); font-weight: var(--weight-strong)"><a href="loki.html">LoKI instrument screens</a></h2></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>.mail a</code></p><p class="small soft">The large email in the closing contact block.</p></div>
+    <div class="sp-show"><p class="sp-sample" style="font-size: var(--size-title); line-height: var(--line-title); letter-spacing: var(--track-title); font-weight: var(--weight-strong)"><a href="mailto:balazs@senses.hu?subject=Operator%20interface%20work">balazs@senses.hu</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>.label, .small .soft</code></p><p class="small soft">Not links: the label and the soft small text, for comparison.</p></div>
+    <div class="sp-show"><p class="label">Next case study</p><p class="small soft">2024 to present</p></div>
+  </div>
+</section>
+
+<section class="section sp grid">
+  <div class="section-label"><h2>Blocks (25)</h2></div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>masthead</code></p></div>
+    <div class="sp-show"><p class="sp-sample">Home&#x27;s top bar: name, what I do, the menu, the theme switch, the Contact key. Stays in view</p><p class="small soft sp-blocks"><a href="about.html">about</a> <a href="alarm-area-panel.html">alarm-area-panel</a> <a href="cipher.html">cipher</a> <a href="contact.html">contact</a> <a href="digital-egg.html">digital-egg</a> <a href="ess.html">ess</a> and 18 more</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>section</code></p></div>
+    <div class="sp-show"><p class="sp-sample">one titled part of a page</p><p class="small soft sp-blocks"><a href="work.html">work</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>section-label</code></p></div>
+    <div class="sp-show"><p class="sp-sample">the large heading that opens a section (Work)</p><p class="small soft sp-blocks"><a href="work.html">work</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>case-row</code></p></div>
+    <div class="sp-show"><p class="sp-sample">one case study in a list: text 1 to 4, proof 5 to 12 (Work)</p><p class="small soft sp-blocks"><a href="work.html">work</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>onward-button</code></p></div>
+    <div class="sp-show"><p class="sp-sample">a key with an arrow</p><p class="small soft sp-blocks"><a href="alarm-area-panel.html">alarm-area-panel</a> <a href="cipher.html">cipher</a> <a href="digital-egg.html">digital-egg</a> <a href="ess.html">ess</a> <a href="irish-life.html">irish-life</a> <a href="itb.html">itb</a> and 12 more</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>primary-button</code></p></div>
+    <div class="sp-show"><p class="sp-sample">&quot;Download my CV&quot; on Contact</p><p class="small soft sp-blocks">used inside another block, or not in use</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>page-head</code></p></div>
+    <div class="sp-show"><p class="sp-sample">where you are, the title, the claim (every page except Home); on case studies it holds &quot;In this case study&quot;, facts and proof</p><p class="small soft sp-blocks"><a href="about.html">about</a> <a href="alarm-area-panel.html">alarm-area-panel</a> <a href="cipher.html">cipher</a> <a href="contact.html">contact</a> <a href="digital-egg.html">digital-egg</a> <a href="ess.html">ess</a> and 18 more</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>promise</code></p></div>
+    <div class="sp-show"><p class="sp-sample">&quot;In this case study&quot;: what the reader will know, beside the claim (case studies)</p><p class="small soft sp-blocks"><a href="alarm-area-panel.html">alarm-area-panel</a> <a href="irish-life.html">irish-life</a> <a href="lego.html">lego</a> <a href="loki.html">loki</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>result</code></p></div>
+    <div class="sp-show"><p class="sp-sample">the result on a project page: a line under the summary</p><p class="small soft sp-blocks"><a href="cipher.html">cipher</a> <a href="itb.html">itb</a> <a href="lottery.html">lottery</a> <a href="peganatur.html">peganatur</a> <a href="plukkido.html">plukkido</a> <a href="world-bank.html">world-bank</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>quote</code></p></div>
+    <div class="sp-show"><p class="sp-sample">one quote from the client, with permission (project pages)</p><p class="small soft sp-blocks"><a href="cipher.html">cipher</a> <a href="world-bank.html">world-bank</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>group-index</code></p></div>
+    <div class="sp-show"><p class="sp-sample">the parts of Work, as jump links</p><p class="small soft sp-blocks">used inside another block, or not in use</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>facts</code></p></div>
+    <div class="sp-show"><p class="sp-sample">client, years, role, team, tools, as a row of readouts on a full-width band (case studies, the talk, project pages)</p><p class="small soft sp-blocks"><a href="alarm-area-panel.html">alarm-area-panel</a> <a href="cipher.html">cipher</a> <a href="digital-egg.html">digital-egg</a> <a href="irish-life.html">irish-life</a> <a href="itb.html">itb</a> <a href="lego.html">lego</a> and 10 more</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>proof</code></p></div>
+    <div class="sp-show"><p class="sp-sample">the proof at a glance, under the facts: a pair, one key screen, two portraits, or wide plus portrait</p><p class="small soft sp-blocks"><a href="alarm-area-panel.html">alarm-area-panel</a> <a href="irish-life.html">irish-life</a> <a href="lego.html">lego</a> <a href="loki.html">loki</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>hero</code></p></div>
+    <div class="sp-show"><p class="sp-sample">a composed showcase image, edge to edge, in full colour, under the facts band. Never framed, never dimmed</p><p class="small soft sp-blocks"><a href="alarm-area-panel.html">alarm-area-panel</a> <a href="irish-life.html">irish-life</a> <a href="lego.html">lego</a> <a href="loki.html">loki</a> <a href="lottery.html">lottery</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>article</code></p></div>
+    <div class="sp-show"><p class="sp-sample">the body of a reading page: contents 1 to 3, text from 4</p><p class="small soft sp-blocks"><a href="about.html">about</a> <a href="alarm-area-panel.html">alarm-area-panel</a> <a href="ess.html">ess</a> <a href="irish-life.html">irish-life</a> <a href="lego.html">lego</a> <a href="loki.html">loki</a> and 4 more</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>contents</code></p></div>
+    <div class="sp-show"><p class="sp-sample">&quot;On this page&quot;, stays in view under the top bar; its foot holds the email and the CV</p><p class="small soft sp-blocks"><a href="about.html">about</a> <a href="alarm-area-panel.html">alarm-area-panel</a> <a href="ess.html">ess</a> <a href="irish-life.html">irish-life</a> <a href="lego.html">lego</a> <a href="loki.html">loki</a> and 4 more</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>text</code></p></div>
+    <div class="sp-show"><p class="sp-sample">running text 4 to 9, figures and tables 4 to 12</p><p class="small soft sp-blocks"><a href="about.html">about</a> <a href="alarm-area-panel.html">alarm-area-panel</a> <a href="ess.html">ess</a> <a href="irish-life.html">irish-life</a> <a href="lego.html">lego</a> <a href="loki.html">loki</a> and 3 more</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>table</code></p></div>
+    <div class="sp-show"><p class="sp-sample">data tables in long texts, scroll sideways when narrow</p><p class="small soft sp-blocks">used inside another block, or not in use</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>timeline</code></p></div>
+    <div class="sp-show"><p class="sp-sample">years on the left in Mono, one row each (About: Timeline and Other projects)</p><p class="small soft sp-blocks"><a href="about.html">about</a> <a href="work.html">work</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>project-images</code></p></div>
+    <div class="sp-show"><p class="sp-sample">the images of a project: full, half or third</p><p class="small soft sp-blocks"><a href="cipher.html">cipher</a> <a href="digital-egg.html">digital-egg</a> <a href="itb.html">itb</a> <a href="lottery.html">lottery</a> <a href="marks.html">marks</a> <a href="midanto.html">midanto</a> and 6 more</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>piece-row</code></p></div>
+    <div class="sp-show"><p class="sp-sample">one writing piece: kind and date 1 to 3, title, summary and links 4 to 9 (Writing)</p><p class="small soft sp-blocks"><a href="writing.html">writing</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>index</code></p></div>
+    <div class="sp-show"><p class="sp-sample">numbered rows: number, what was made, the client, a small picture (Work)</p><p class="small soft sp-blocks"><a href="work.html">work</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>end</code></p></div>
+    <div class="sp-show"><p class="sp-sample">the end of a work page or writing piece, on the dark band of Home&#x27;s offer: &quot;The same for your team&quot; and the next page</p><p class="small soft sp-blocks"><a href="alarm-area-panel.html">alarm-area-panel</a> <a href="cipher.html">cipher</a> <a href="digital-egg.html">digital-egg</a> <a href="ess.html">ess</a> <a href="irish-life.html">irish-life</a> <a href="itb.html">itb</a> and 11 more</p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>next-case</code></p></div>
+    <div class="sp-show"><p class="sp-sample">the next case study (the same layout serves BLOCK: next-project, BLOCK: next-piece and BLOCK: offer)</p><p class="small soft sp-blocks"><a href="alarm-area-panel.html">alarm-area-panel</a> <a href="ess.html">ess</a> <a href="irish-life.html">irish-life</a> <a href="lego.html">lego</a> <a href="loki.html">loki</a></p></div>
+  </div>
+  <div class="sp-row">
+    <div class="sp-name"><p><code>contact</code></p></div>
+    <div class="sp-show"><p class="sp-sample">terms 1 to 6, ways to reach him 8 to 12 on a panel (Contact page)</p><p class="small soft sp-blocks"><a href="contact.html">contact</a></p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer callfoot" data-block="footer">
+  <div class="wrap">
+    <section class="callbox" aria-labelledby="call-title">
+      <div class="cb-text">
+        <h2 class="cb-head" id="call-title">Start with<br>a call</h2>
+        <p class="cb-say">Call me about your operator screens, or write first and we will agree a time.</p>
+        <div class="keys"><a class="key go" href="tel:+46703078672" aria-label="Call +46 70 307 86 72">+46 70 307 86 72</a><a class="key" href="mailto:balazs@senses.hu?subject=Operator%20screens&amp;body=System%3A%20%0D%0AControl%20system%20(EPICS%20and%20Phoebus%2C%20or%20other)%3A%20%0D%0AScreens%20you%20need%20(new%2C%20or%20a%20redesign)%3A%20%0D%0AGood%20times%20for%20a%20call%3A%20%0D%0A" aria-label="Email balazs@senses.hu">balazs@senses.hu</a></div>
+        <p class="cb-more"><a href="contact.html">CV, LinkedIn and all contact details</a></p>
+      </div>
+      <div class="cb-field" aria-hidden="true"><i></i></div>
+    </section>
+    <div class="base mono">
+      <span>Balázs Nagy · Senses · Lund, Sweden</span>
+      <nav></nav>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var root = getComputedStyle(document.documentElement);
+  function fill() {
+    document.querySelectorAll("[data-token]").forEach(function (el) { el.textContent = root.getPropertyValue(el.dataset.token).trim() || "-"; });
+    document.querySelectorAll("[data-px]").forEach(function (el) { var s = getComputedStyle(el); var out = el.parentNode.querySelector("[data-size]");
+      if (out) out.textContent = "now " + Math.round(parseFloat(s.fontSize)) + " px / " + Math.round(parseFloat(s.lineHeight)) + " px"; });
+    document.querySelector("[data-window]").textContent = window.innerWidth + " px wide, " + root.getPropertyValue("--columns").trim() + " columns";
+  }
+  fill(); window.addEventListener("resize", fill);
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  if (!btn) return;
+  function set(theme, keep) {
+    root.setAttribute('data-theme', theme);
+    var t = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'; btn.setAttribute('aria-label', t); btn.title = t;
+    if (keep) { try { localStorage.setItem('senses-theme', theme); } catch (e) {} }
+  }
+  set(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  btn.addEventListener('click', function () {
+    set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+})();
+</script>
+</body>
+</html>

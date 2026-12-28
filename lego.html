@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEGO Group · Balázs Nagy</title>
+<meta name="description" content="Case study: Andon Signals, a call system for LEGO factory workers.">
+<script>
+/* Theme before first paint. Dark is the default; light only if the visitor chose it. */
+(function(){try{if(localStorage.getItem('senses-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Bold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Medium.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="LEGO Group · Balázs Nagy">
+<meta property="og:description" content="Case study: Andon Signals, a call system for LEGO factory workers.">
+<meta property="og:image" content="assets/og-lego.jpg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="status mono" data-block="masthead">
+  <div class="wrap">
+    <a class="who" href="index.html"><img class="mark" src="assets/senses-mark.png" width="24" height="24" alt=""><span>Balázs Nagy</span></a>
+    <nav aria-label="Main">
+      <a href="work.html" aria-current="true">Work</a>
+      <a href="ess.html">Process</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="cta" href="contact.html">Contact</a>
+  </div>
+</header>
+<button class="theme float" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="track" aria-hidden="true"></span></button>
+<main id="main">
+
+<div class="page-head grid has-result with-hero" data-block="page-head">
+    <p class="where small"><a href="work.html">Work</a> / LEGO Group</p>
+    <h1>LEGO Group</h1>
+    <p class="claim">A call system for the factory floor, for around 900 people at the machines.</p>
+    <div class="result" data-block="promise">
+      <p class="label">In this case study</p>
+      <p class="said">How an operator calls for help from the machine, what happens when nobody comes, and how a call reads the same in five languages.</p>
+    </div>
+    <dl class="facts five" data-block="facts">
+      <div><dt class="label">Client</dt><dd>LEGO Group</dd></div>
+      <div><dt class="label">Years</dt><dd>2022 to 2023</dd></div>
+      <div class="w3"><dt class="label">Role</dt><dd>Senior UX Designer</dd></div>
+      <div><dt class="label">Team</dt><dd>One designer, five developers and a team lead</dd></div>
+      <div class="w3"><dt class="label">Tools</dt><dd>Figma, Maze, Miro, Azure DevOps</dd></div>
+    </dl>
+</div>
+
+<div class="hero-band" data-block="hero">
+  <img src="assets/hero-lego.jpg" width="1600" height="900" alt="On LEGO yellow: the work centre touchscreen with calls to create, active calls and closed calls, and the portrait hall monitor hung behind it. Lifted out of the screens: the button that raises a safety call, a warehouse call accepted five minutes ago, and one hall monitor row at 100 percent" fetchpriority="high">
+</div>
+
+<div class="grid after-hero">
+    <div class="proof one" data-block="proof">
+        <figure>
+          <a href="#columns"><img src="assets/lego-screen.png" width="2624" height="1476" alt="The work centre screen with three columns: five blue buttons to create calls, two active calls of which one is accepted and green, and four closed calls in grey"></a>
+          <figcaption class="small soft">The work centre screen of Andon Signals: calls you can create, active calls and closed calls.</figcaption>
+        </figure>
+    </div>
+</div>
+
+<div class="article grid" data-block="article">
+
+  <nav class="contents" data-block="contents" aria-label="On this page">
+    <p class="label soft">On this page</p>
+    <ol>
+        <li><a href="#context">Context</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What I did</a>
+          <ol>
+            <li><a href="#columns">1. Three columns, in the order of a call</a></li>
+            <li><a href="#escalation">2. A call that nobody accepts goes up</a></li>
+            <li><a href="#letters">3. A letter that stays the same in every language</a></li>
+            <li><a href="#testing">4. Tested at the machines</a></li>
+          </ol>
+        </li>
+        <li><a href="#hall-monitors">The hall monitors</a></li>
+        <li><a href="#result">Result</a></li>
+    </ol>
+  </nav>
+
+  <div class="text" data-block="text">
+
+      <section id="context">
+        <h2>Context</h2>
+        <p class="lead">Andon Signals is a call system for around 900 people who work at the machines in the LEGO Group's factories. The Processing team builds the software they use on the floor: a screen at each work centre, and large monitors in the halls.</p>
+      </section>
+
+      <section id="role">
+        <h2>My role</h2>
+        <p>Andon Signals was my own work, from the first flow to the rollout. I was the designer in the team, working with five developers and a team lead. I designed the screens, prepared them for development and tested them with the people on the floor.</p>
+      </section>
+
+      <section id="problem">
+        <h2>Problem</h2>
+        <p>When a machine operator had a problem, needed help or had to escalate, they walked around looking for the right person, called a landline or used a walkie-talkie. None of this left a record, so nothing could be analysed afterwards.</p>
+      </section>
+
+      <section id="what">
+        <h2>What I did</h2>
+        <p>With Andon Signals the operator raises a call from the screen at the machine, and the right person receives it. Three decisions shaped it, and it was tested where it is used.</p>
+
+        <h3 id="columns"><span class="nb">1</span>Three columns, in the order of a call</h3>
+        <p>The question: is anything waiting for me? The work centre screen has three columns: calls you can create, calls that are active, and calls that are closed. The middle column holds only what is open. A new call says Created. When somebody takes it, the card turns green and says Accepted. An operator standing two metres away can see at once whether anything is waiting for them.</p>
+        <figure class="own">
+          <a href="assets/lego-decision-3.png"><img src="assets/lego-decision-3.png" srcset="assets/lego-decision-3.png 2x" width="580" height="317" loading="lazy" alt="The Active calls column: a green card for a Warehouse call, accepted 5 minutes ago, with a Close call button, and a white card for a Safety call, created 5 minutes ago"></a>
+          <figcaption class="small soft">Active calls: one accepted, one still waiting.</figcaption>
+        </figure>
+
+        <h3 id="escalation"><span class="nb">2</span>A call that nobody accepts goes up</h3>
+        <p>The question: what happens if nobody comes? I drew the life of a call in three lanes: the people who create calls, the people who receive them, and the people who receive escalated calls.</p>
+        <p>The rule is one number. If nobody accepts the call within ten minutes, it goes up to the next level of authority. The operator sees each step on the screen at the machine: the call was accepted, then it moved to the closed calls. Every call and every closing is recorded.</p>
+        <figure>
+          <a href="assets/lego-flow.png"><img src="assets/lego-flow.png" width="1920" height="951" loading="lazy" alt="Flow diagram with three lanes: call creators, call receivers and escalated call receivers. A call is created, accepted and closed; if no receiver accepts, it goes to the escalated receivers."></a>
+          <figcaption class="small soft">The life of a call: who raises it, who receives it, and what happens when nobody accepts.</figcaption>
+        </figure>
+
+        <h3 id="letters"><span class="nb">3</span>A letter that stays the same in every language</h3>
+        <p>The question: what kind of call is this? There are five kinds: safety, quality, warehouse, maintenance and team coordinator. The screens were prepared for the languages of the factories: English, Spanish, Czech, Hungarian and Chinese.</p>
+        <p>LEGO sorts the reasons for calling under four letters, S, Q, D and P, in one list agreed for all sites. I put that letter, in its colour, on every call button and every call card. The name of the call is translated. The letter and the colour are not.</p>
+        <div class="duo own">
+        <figure class="own">
+          <a href="assets/lego-decision-5-en.png"><img src="assets/lego-decision-5-en.png" srcset="assets/lego-decision-5-en.png 2x" width="536" height="496" loading="lazy" alt="Four closed calls in English: Quality with a yellow Q, Team Coordinator – People with a blue P, Warehouse and Maintenance with a red D"></a>
+          <figcaption class="small soft">Closed calls in English.</figcaption>
+        </figure>
+        <figure class="own">
+          <a href="assets/lego-calls-chinese.png"><img src="assets/lego-calls-chinese.png" srcset="assets/lego-calls-chinese.png 2x" width="536" height="496" loading="lazy" alt="The same four closed calls in Chinese: the names are in Chinese characters, the letters Q, P and D and their colours are unchanged"></a>
+          <figcaption class="small soft">The same calls in the Chinese version: the names change, the letters do not.</figcaption>
+        </figure>
+        </div>
+
+        <h3 id="testing"><span class="nb">4</span>Tested at the machines</h3>
+        <p>We tested the prototype before the build, and again during the rollout across several factories. The most useful sessions were at the machines, with the noise, the gloves and two metres between the operator and the screen.</p>
+      </section>
+
+      <section id="hall-monitors">
+        <h2>The hall monitors</h2>
+        <p>I also worked on the hall monitors, the large screens high in the hall that show every work centre in a row, starting from the design files of the designer before me. I cut what cannot be read from far, so the type could be larger: 100.00% became 100%, and 00:12:32 became 12m 32s. I added a row for a work centre whose data is not up to date, and a Full HD version beside the 4K one.</p>
+        <p>The team coordinators answered after the rollout. From Hungary: "The new visuals are better than the older ones. We can see them well from far." From China: "It is better than the old as letters and numbers are bigger than before." From the Czech Republic: "From all 4 production shifts we have positive feedback on the change."</p>
+        <figure>
+          <a href="assets/lego-decision-1.png"><img src="assets/lego-decision-1.png" width="1600" height="358" loading="lazy" alt="Two rows of the hall monitor, marked Old and New. The old row reads 100.00% and 00:12:32 in small type. The new row reads 100% and 12m 32s in larger type."></a>
+          <figcaption class="small soft">Before and after: the same work centre row, from my comparison of the old and new type sizes.</figcaption>
+        </figure>
+      </section>
+
+      <section id="result">
+        <h2>Result</h2>
+        <p>Calls for help are raised from the machine, passed up when nobody comes, and recorded, so they can be analysed. The estimate was roughly 1,500 labour hours a year recovered from downtime. The hall monitors can be read from across the hall, and all three countries confirmed it.</p>
+      </section>
+      <p class="tags" data-block="services" aria-label="Services in this case"><a class="pill outline sm" href="services.html#offer-screens">Operator screens</a></p>
+
+
+  </div>
+</div>
+
+</main>
+
+<section class="end grid" data-block="end">
+  <div class="rule"></div>
+  <div class="next" data-block="next-case">
+    <p class="label">Next case study</p>
+    <h2>Irish Life</h2>
+    <p class="more"><a class="go" data-block="onward-button" href="irish-life.html">Read the case study</a></p>
+  </div>
+</section>
+
+<footer class="footer callfoot" data-block="footer">
+  <div class="wrap">
+    <section class="callbox" aria-labelledby="call-title">
+      <div class="cb-text">
+        <h2 class="cb-head" id="call-title">Start with<br>a call</h2>
+        <p class="cb-say">Call me about your operator screens, or write first and we will agree a time.</p>
+        <div class="keys"><a class="key go" href="tel:+46703078672" aria-label="Call +46 70 307 86 72">+46 70 307 86 72</a><a class="key" href="mailto:balazs@senses.hu?subject=Operator%20screens&amp;body=System%3A%20%0D%0AControl%20system%20(EPICS%20and%20Phoebus%2C%20or%20other)%3A%20%0D%0AScreens%20you%20need%20(new%2C%20or%20a%20redesign)%3A%20%0D%0AGood%20times%20for%20a%20call%3A%20%0D%0A" aria-label="Email balazs@senses.hu">balazs@senses.hu</a></div>
+        <p class="cb-more"><a href="contact.html">CV, LinkedIn and all contact details</a></p>
+      </div>
+      <div class="cb-field" aria-hidden="true"><i></i></div>
+    </section>
+    <div class="base mono">
+      <span>Balázs Nagy · Senses · Lund, Sweden</span>
+      <nav></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  if (!btn) return;
+  function set(theme, keep) {
+    root.setAttribute('data-theme', theme);
+    var t = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'; btn.setAttribute('aria-label', t); btn.title = t;
+    if (keep) { try { localStorage.setItem('senses-theme', theme); } catch (e) {} }
+  }
+  set(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  btn.addEventListener('click', function () {
+    set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+})();
+</script>
+</body>
+</html>
