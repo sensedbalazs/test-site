@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process · Balázs Nagy</title>
+<meta name="description" content="How I design operator screens: eight steps from request to maintenance, worked out at the European Spallation Source.">
+<script>
+/* Theme before first paint. Dark is the default; light only if the visitor chose it. */
+(function(){try{if(localStorage.getItem('senses-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Bold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Medium.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Process · Balázs Nagy">
+<meta property="og:description" content="How I design operator screens: eight steps from request to maintenance, worked out at the European Spallation Source.">
+<meta property="og:image" content="assets/og-home.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="status mono" data-block="masthead">
+  <div class="wrap">
+    <a class="who" href="index.html"><img class="mark" src="assets/senses-mark.png" width="24" height="24" alt=""><span>Balázs Nagy</span></a>
+    <nav aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="ess.html" aria-current="page">Process</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="cta" href="contact.html">Contact</a>
+  </div>
+</header>
+<button class="theme float" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="track" aria-hidden="true"></span></button>
+<main id="main">
+
+<div class="page-head grid main-head with-side" data-block="page-head">
+    <h1>Process</h1>
+    <p class="claim">How an OPI is made at ESS: my workflow for operator screens, step by step, with a real sample at each step.</p>
+</div>
+
+<div class="article grid" data-block="article">
+
+  <nav class="contents" data-block="contents" aria-label="On this page">
+    <p class="label soft">On this page</p>
+    <ol>
+        <li><a href="#steps">The eight steps</a>
+          <ol>
+            <li><a href="#discovery">1. Discovery</a></li>
+            <li><a href="#logic">2. Define logic</a></li>
+            <li><a href="#mockups">3. Mockup</a></li>
+            <li><a href="#iterate">4. Review</a></li>
+            <li><a href="#build">5. Build</a></li>
+            <li><a href="#validate">6. Test and refine</a></li>
+            <li><a href="#handover">7. Hand over</a></li>
+            <li><a href="#maintain">8. Maintain</a></li>
+          </ol>
+        </li>
+        <li><a href="#roles">Who does what</a></li>
+        <li><a href="#ideas">Two guiding ideas</a></li>
+        <li><a href="#rules">Rules and standards</a></li>
+        <li><a href="#origin">Where it comes from</a></li>
+        <li><a href="#used">Where it is used</a></li>
+    </ol>
+  </nav>
+
+  <div class="text" data-block="text">
+
+      <section id="steps">
+        <h2>The eight steps</h2>
+        <p>The key rule sits between the fourth and the fifth: the Phoebus build starts only after the concept is agreed. From then on, building is execution, not exploration.</p>
+
+        <h3 id="discovery"><span class="nb">1</span>Discovery</h3>
+        <p>The question: what is the screen for, and what is hard about it today? The owner and the integrator come with an existing OPI or a concept of operations. Before any design I collect what already exists, so fewer meetings are needed: the system description or functional specification, the P&amp;ID, the PV list or access to it in CCDB, the existing OPI files, and the safety classification (MPS, PSS) where it applies. Then we agree the purpose of the screen in one sentence, who will use it, where (control room, local panel, remote), and what it does not show. Where I can, I talk to at least one operator about their tasks and pain points.</p>
+        <p>The sample is the RF IPMI Manager. The ticket said: review and propose some improvements. The existing screen had one row for each crate, inside a scroll area, and every module was a green box. Before drawing anything I wrote three questions for the owner: why a scroll area, is that a specific monitor size, and where can the screen grow, in columns, rows or both?</p>
+        <figure>
+          <a href="assets/ess-step-1.png"><img src="assets/ess-step-1.png" width="1610" height="880" loading="lazy" alt="The existing IPMI Supervision screen in CS-Studio: a scroll area with one row for each crate, and in every row a line of module names, numbers and green boxes"></a>
+          <figcaption class="small soft">The screen as I found it: one row for each crate in a scroll area, and green everywhere.</figcaption>
+        </figure>
+
+        <h3 id="logic"><span class="nb">2</span>Define logic</h3>
+        <p>The question: what is primary, what is secondary, and how does the user move between screens? I answer it as a structure before drawing anything: the main tasks, what must be visible at all times, and the navigation. The owner and the integrator agree it before the layout starts.</p>
+        <p>The sample is the ion source interlock screen. The first layout has no design and no real names. It has a column for each subsystem and a row for each kind of content: input status, output status, the rearm button, and which beam permit each subsystem feeds. A note under it records the order the sections should have. If this structure is wrong, no colour will fix it.</p>
+        <figure>
+          <a href="assets/ess-step-2.png"><img src="assets/ess-step-2.png" width="1400" height="610" loading="lazy" alt="A table drawn with plain lines: a column for each subsystem of the ion source, rows for input status, output status, rearm and beam permits, and every signal named Lorem Ipsum"></a>
+          <figcaption class="small soft">The first layout of the ion source interlock screen: only the structure, with placeholder names.</figcaption>
+        </figure>
+
+        <h3 id="mockups"><span class="nb">3</span>Mockup</h3>
+        <p>The question: what will it look like? For new screens and bigger changes I draw it in Figma, as a picture that cannot be clicked. It follows the style guide and uses elements that match real Phoebus widgets, so what is approved can be built as drawn. Small changes go straight to Phoebus.</p>
+        <p>The sample is a REMS map. It shows where each radiation monitor is on a floor of the building. While drawing the maps I made the doors, the walls and the monitor symbols as reusable components, so every map is built from the same parts.</p>
+        <figure>
+          <a href="assets/ess-rems-map.png"><img src="assets/ess-rems-map.png" width="2400" height="1071" loading="lazy" alt="A floor plan with radiation monitor symbols placed where the monitors are, each linked to its reading"></a>
+          <figcaption class="small soft">A REMS map mockup: each monitor sits where it is in the building.</figcaption>
+        </figure>
+        <p class="small">Project: <a href="rems.html">REMS</a></p>
+
+        <h3 id="iterate"><span class="nb">4</span>Review</h3>
+        <p>The question: do all sides agree? The owner and the integrator review the mockup together for the system's intent, its technical limits and anything missing. Where possible, operators review it for their tasks and whether their pain points are solved. I revise until all sides agree. A request beyond the agreed scope is named, and then either deferred or accepted on purpose.</p>
+        <p>The sample is the cryogenics valve box overview. The mockup went through seven versions. The navigation moved from the top to the side and back. The units moved from every value to the row label. The alarm mark moved from the column head to the single value. One version was then marked "Selected for CS Studio".</p>
+        <p>That mark is the key rule at work. I do not start the .bob file until the mockup is agreed, because changes are cheap in a mockup and expensive in the display file.</p>
+        <figure>
+          <a href="assets/ess-step-4.png"><img src="assets/ess-step-4.png" width="1430" height="590" loading="lazy" alt="Part of the valve box overview mockup: a status block, and tables of pressures and temperatures with a column for each valve box. Three values have a red or yellow frame"></a>
+          <figcaption class="small soft">The mockup version marked “Selected for CS Studio”: the Spoke and Medium Beta sections.</figcaption>
+        </figure>
+
+        <h3 id="build"><span class="nb">5</span>Build</h3>
+        <p>The question: does the agreed concept hold in Phoebus? I build the .bob file following the style guide and the ESS naming and alarm conventions. Colours and fonts are used by their names in the style guide, never as loose values. In most cases the integrator connects the PVs.</p>
+        <p>The sample is the same valve box overview, now as a display file running in CS-Studio. The layout is the selected mockup. What is new is what only the real screen can show: the alarm frames come from the PVs, not from my drawing.</p>
+        <figure>
+          <a href="assets/ess-step-5.png"><img src="assets/ess-step-5.png" width="1400" height="268" loading="lazy" alt="The same part of the valve box overview running in CS-Studio: the status block and the Spoke section, with many values framed red or yellow by their alarm state"></a>
+          <figcaption class="small soft">The same screen as a display file in CS-Studio: the frames now come from the PVs.</figcaption>
+        </figure>
+
+        <h3 id="validate"><span class="nb">6</span>Test and refine</h3>
+        <p>The question: does it behave correctly, and does it serve the two guiding ideas? The owner and the integrator test the screen with real or simulated PVs, including the alarms and the edge states, at the resolution of the displays it will run on. Can users see the state quickly and spot an anomaly fast? Where they hesitate, the screen gets clearer; whatever adds noise is removed.</p>
+        <p>The sample is a gas flow controller screen for the NMX instrument, from November 2026. It was run in CS-Studio against a test setup, with all 16 PVs connected. A flow above the alarm band turned the indicator red with the word HIGH. A stopped simulator turned it violet with the word INVALID. A script checked the file against the rules of the style guide and found nothing in the new screen; it found four points in the layout we started from.</p>
+        <p>The test also found a gap. When the device stops answering, the numbers keep their last value and only one indicator says so. The cause is in the IOC, so I wrote it down as an open question and did not hide it with a rule on the screen.</p>
+        <figure>
+          <a href="assets/ess-step-6.png"><img src="assets/ess-step-6.png" width="1400" height="810" loading="lazy" alt="The gas flow controller screen with four groups and a flow trend. The measured flow is 21.00 ml/min, above the high limit of 20.00, and the one indicator in the Alarm Band group is red and reads HIGH"></a>
+          <figcaption class="small soft">In the test: the flow is above the band, the indicator is red and says HIGH, and the trend jumps over the limit line.</figcaption>
+        </figure>
+
+        <h3 id="handover"><span class="nb">7</span>Hand over</h3>
+        <p>The question: does the owner accept it? The owner, the integrator and I go through the finished screen together. The owner then gives it to the users in their own time. I ask them to tell me about later edits, so the screen stays in line with the style guide. For the gas flow controller, the screen came with a written guide: what was checked, the open questions, and the next steps in order.</p>
+
+        <h3 id="maintain"><span class="nb">8</span>Maintain</h3>
+        <p>The question: is the screen still true when the system changes? New behaviour, new equipment, PVs added, removed or renamed: the owner and the integrator update the OPI and check it again. Feedback from operators keeps coming after release. A bigger change comes back to me as a new request, and the same steps run again, in small.</p>
+        <p>The sample is the software interlock screens of machine protection. I redesigned the overview in 2025. At the end of 2026 the system got two new kinds of interlock, and the screens had to show them without teaching operators a new layout. For one of them I sent the system owner two options for showing a limit that changes with the beam mode. Neither was chosen. A third one was: the header of the limit says "Mode limit", and nothing else is added. He chose it as the cleaner one. Only then did I build the display files in that layout.</p>
+        <figure>
+          <a href="assets/ess-step-7.png"><img src="assets/ess-step-7.png" width="1198" height="521" loading="lazy" alt="A software interlock detail: lists for destination and beam mode on the left, and on the right two input rows and a summary row that reads Result 1000, less than or equal, Mode limit 900 in red"></a>
+          <figcaption class="small soft">Option C, the version the system owner chose: the limit box is headed “Mode limit”.</figcaption>
+        </figure>
+      </section>
+
+      <section id="roles">
+        <h2>Who does what</h2>
+        <p>Every OPI has four parties. The <b>OPI owner</b> is the system owner or their representative. They bring the request and the system knowledge, agree the concept and give the finished screen to its users. The <b>integrator</b> works beside the owner at every step: they know the system and its PVs, connect the PVs and test the screen. <b>I</b> lead the discovery, the screen logic and the mockups, build the screen in Phoebus and keep it in line with the style guide. The <b>users</b>, operators, technicians and engineers, shape the design with their tasks and their feedback.</p>
+      </section>
+
+      <section id="ideas">
+        <h2>Two guiding ideas</h2>
+        <p><b>Situational awareness.</b> The user sees what is happening, understands what it means and can tell what is likely to happen next. A value alone covers only the first part. To understand it, the user needs its limits, setpoint and trend. To see what comes next, the screen shows the direction of change and how close a value is to its limit.</p>
+        <p><b>Cognitive load.</b> Every bit of effort spent working out the screen is effort not spent on the decision. I keep it low by showing what matters most first, using colour only for abnormal states, and keeping things in the same place across screens.</p>
+      </section>
+
+      <section id="rules">
+        <h2>Rules and standards</h2>
+        <p>The ESS OPI style guide (ESS-4752055, ESS Rules for the visual design of EPICS Operator Interfaces) is the main reference for every screen. It sets colours, fonts, spacing, indicator states and button placement. Beyond it, I apply the parts of the control room and HMI standards that are relevant to each screen: ANSI/ISA 5.1 and 5.2, ISO 14617 and ISO 81714-1 and -2 for symbols, ISO 11064-1 and -5 for control centre ergonomics, ISO 9241-12 for presenting information, EN 894-2, ANSI/ISA-101.01 for HMIs, EEMUA 201 for control rooms and their screens, and EEMUA 191 for alarms.</p>
+      </section>
+
+      <section id="origin">
+        <h2>Where it comes from</h2>
+        <p>ESS is a neutron source in Lund. Operators run the machine through screens built in CS-Studio (Phoebus) on top of EPICS, called OPIs.</p>
+        <p>Many teams build the OPIs, one subsystem at a time. Each screen can be correct on its own, but the operator has to learn a different layout, colour use and navigation for each system. The group's goal is that an operator can read any screen without knowing who built it.</p>
+        <figure>
+          <a href="assets/ess-photo-mcr.jpg"><img src="assets/ess-photo-mcr.jpg" width="2000" height="1285" loading="lazy" alt="Operators at their desks in the ESS main control room, with rows of screens and large wall displays"></a>
+          <figcaption class="small soft">The main control room at ESS, November 2025. Photo: Ulrika Hammarlund/ESS</figcaption>
+        </figure>
+        <p>I work at ESS through evopro, as a designer in the control system software group. I design new screens and redesign existing ones, together with the engineers who own each system.</p>
+        <p>The ESS OPI style guide was introduced by my colleague before I joined. In 2025 I updated it and built it into Phoebus: a reduced colour list, and default classes for the widgets, so a new widget starts out correct.</p>
+        <p>A style guide sets colours, fonts and spacing. It does not decide what belongs on a screen, or in what order the work is done. Without an agreed order, a screen is built first and discussed afterwards, when every change is expensive.</p>
+        <p>So I wrote the order down for the group, as a workflow and a checklist. Its aim: the people who run and maintain a system, operators, system owners and technicians, understand what it is doing with as little effort as possible. A good OPI is technically correct, matches how its users think about the system, and stays useful as the system changes.</p>
+      </section>
+
+      <section id="used">
+        <h2>Where it is used</h2>
+        <p>The workflow and its checklist are written down for the group. The redesigned cryogenics, software interlock and REMS screens are in use.</p>
+        <p>Two longer case studies follow the same steps in more depth: the <a href="loki.html">LoKI instrument screens</a> and the <a href="alarm-area-panel.html">Alarm Area Panel</a>.</p>
+        <p>In August 2026 I presented this way of working at the 3rd European EPICS Summer School, in the talk <a href="talk.html">An introduction to UX for control system interfaces</a>. Its point: the OPI is part of the control loop, because the operator decides and acts on what the screen shows.</p>
+      </section>
+      <p class="tags" data-block="services" aria-label="Services in this case"><a class="pill outline sm" href="services.html#offer-understanding">Understanding the system</a> <a class="pill outline sm" href="services.html#offer-screens">Operator screens</a> <a class="pill outline sm" href="services.html#offer-style-guide">A style guide built into Phoebus</a> <a class="pill outline sm" href="services.html#offer-support">Ongoing design support</a></p>
+
+
+  </div>
+</div>
+
+</main>
+
+<section class="end grid" data-block="end">
+  <div class="rule"></div>
+  <div class="next" data-block="next-case">
+    <p class="label">See it in practice</p>
+    <h2>LoKI instrument screens</h2>
+    <p class="more"><a class="go" data-block="onward-button" href="loki.html">Read the case study</a></p>
+  </div>
+</section>
+
+<footer class="footer callfoot" data-block="footer">
+  <div class="wrap">
+    <section class="callbox" aria-labelledby="call-title">
+      <div class="cb-text">
+        <h2 class="cb-head" id="call-title">Start with<br>a call</h2>
+        <p class="cb-say">Call me about your operator screens, or write first and we will agree a time.</p>
+        <div class="keys"><a class="key go" href="tel:+46703078672" aria-label="Call +46 70 307 86 72">+46 70 307 86 72</a><a class="key" href="mailto:balazs@senses.hu?subject=Operator%20screens&amp;body=System%3A%20%0D%0AControl%20system%20(EPICS%20and%20Phoebus%2C%20or%20other)%3A%20%0D%0AScreens%20you%20need%20(new%2C%20or%20a%20redesign)%3A%20%0D%0AGood%20times%20for%20a%20call%3A%20%0D%0A" aria-label="Email balazs@senses.hu">balazs@senses.hu</a></div>
+        <p class="cb-more"><a href="contact.html">CV, LinkedIn and all contact details</a></p>
+      </div>
+      <div class="cb-field" aria-hidden="true"><i></i></div>
+    </section>
+    <div class="base mono">
+      <span>Balázs Nagy · Senses · Lund, Sweden</span>
+      <nav></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  if (!btn) return;
+  function set(theme, keep) {
+    root.setAttribute('data-theme', theme);
+    var t = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'; btn.setAttribute('aria-label', t); btn.title = t;
+    if (keep) { try { localStorage.setItem('senses-theme', theme); } catch (e) {} }
+  }
+  set(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  btn.addEventListener('click', function () {
+    set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+})();
+</script>
+</body>
+</html>

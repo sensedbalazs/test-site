@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Balázs Nagy</title>
+<meta name="description" content="Contact Balázs Nagy about operator interface, HMI and control room design work.">
+<script>
+/* Theme before first paint. Dark is the default; light only if the visitor chose it. */
+(function(){try{if(localStorage.getItem('senses-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Bold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Medium.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Contact · Balázs Nagy">
+<meta property="og:description" content="Contact Balázs Nagy about operator interface, HMI and control room design work.">
+<meta property="og:image" content="assets/og-home.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="status mono" data-block="masthead">
+  <div class="wrap">
+    <a class="who" href="index.html"><img class="mark" src="assets/senses-mark.png" width="24" height="24" alt=""><span>Balázs Nagy</span></a>
+    <nav aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="ess.html">Process</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="cta" href="contact.html" aria-current="page">Contact</a>
+  </div>
+</header>
+<button class="theme float" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="track" aria-hidden="true"></span></button>
+<main id="main">
+
+<div class="page-head grid main-head" data-block="page-head">
+    <h1>Contact</h1>
+    <p class="claim">I take on contract work or employment in operator interface, HMI and control room design.</p>
+</div>
+
+<div class="contact grid" data-block="contact">
+  <div class="terms">
+    <p>I work remotely from Lund. I can be on site in Lund, Malmö or Copenhagen two or three days a week, and further away a few days a month.</p>
+  </div>
+  <dl class="reach">
+      <div class="first"><dt class="label">Email</dt><dd><a href="mailto:balazs@senses.hu?subject=Operator%20interface%20work">balazs@<wbr>senses.hu</a></dd></div>
+      <div><dt class="label">Sweden</dt><dd><a href="tel:+46703078672">+46 70 307 86 72</a></dd></div>
+      <div><dt class="label">Hungary</dt><dd><a href="tel:+36202618447">+36 20 261 8447</a></dd></div>
+      <div><dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/balazsnagy">linkedin.com/in/<wbr>balazsnagy</a></dd></div>
+  </dl>
+  <p class="more"><a class="pill outline" href="https://drive.google.com/file/d/1CbnQwhJSvX92oNw2S7tzEZLQ2V5YaI1R/view?usp=sharing">Download my CV</a></p>
+</div>
+
+</main>
+
+<footer class="footer" data-block="footer">
+  <div class="wrap">
+    <div class="base mono">
+      <span>Balázs Nagy · Senses · Lund, Sweden</span>
+      <nav></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  if (!btn) return;
+  function set(theme, keep) {
+    root.setAttribute('data-theme', theme);
+    var t = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'; btn.setAttribute('aria-label', t); btn.title = t;
+    if (keep) { try { localStorage.setItem('senses-theme', theme); } catch (e) {} }
+  }
+  set(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  btn.addEventListener('click', function () {
+    set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+})();
+</script>
+</body>
+</html>
