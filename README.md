@@ -1,3 +1,5 @@
-# Test Site
+# Senses portfolio (test)
 
-A simple test website published with GitHub Pages.
+Test copy of the Senses 2027 portfolio site (Complex 1, step 201), published with GitHub Pages.
+
+Live: https://sensedbalazs.github.io/test-site/

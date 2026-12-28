@@ -1,102 +1,540 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test Site</title>
-  <style>
-    :root {
-      --bg: #f6f5f1;
-      --fg: #1c1c1a;
-      --muted: #6b6a64;
-      --accent: #2f6f5e;
-      --card: #ffffff;
-      --line: #e3e1da;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #161614;
-        --fg: #ecebe6;
-        --muted: #9a998f;
-        --accent: #6cc2a8;
-        --card: #1f1f1c;
-        --line: #2e2e2a;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.6;
-    }
-    main {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 15vh 24px 64px;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 13px;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 999px;
-      padding: 2px 10px;
-    }
-    h1 {
-      font-size: clamp(32px, 6vw, 48px);
-      line-height: 1.1;
-      margin: 20px 0 12px;
-      letter-spacing: -.02em;
-    }
-    p { color: var(--muted); margin: 0 0 24px; font-size: 18px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-top: 32px;
-    }
-    .card p { font-size: 16px; margin: 0; }
-    button {
-      font: inherit;
-      background: var(--accent);
-      color: var(--bg);
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 18px;
-      cursor: pointer;
-      margin-top: 16px;
-    }
-    button:hover { opacity: .9; }
-    footer { margin-top: 48px; font-size: 14px; color: var(--muted); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Balázs Nagy</title>
+<meta name="claude:search" content="The portfolio website of an operator interface designer: a dark, image-led home page with a large condensed headline over a control room photo, client logos, an eight-step process, case studies and services, with a light theme switch. Visitors read case studies about operator screens, a call system and financial tools, and find contact details. Also known as a design portfolio or personal website.">
+<meta name="description" content="Balázs Nagy designs operator interfaces for science and industry.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Balázs Nagy · Operator interfaces for science and industry">
+<meta property="og:description" content="Balázs Nagy designs operator interfaces for science and industry.">
+<meta property="og:type" content="website">
+<script>
+/* Theme before first paint. Dark is the default; light only if the visitor chose it. */
+(function(){try{if(localStorage.getItem('senses-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Bold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Medium.css">
+<style>
+/* Signal logic, as on an operator screen: grey is normal (step 163: cool grey by day, navy by night).
+   Ink    = the one thing on the page that wants your action (the contact buttons). No colour on a button.
+   Red    = the one fault in the field (a single dot in the header). */
+:root,[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#152134; --bg-rgb:21,33,52; --desk:#212c3e; --line:#3a4554; --rule:#6f7d93;
+  --text:#e8ecf2; --strong:#fff; --lead:#d3dbe6; --dim:#a9b6c8; --faint:#8d9bb0;
+  --key-bg:#1b2739; --key-line:#4a5870; --key-hover:#2a3546; --key-hover-line:#a9b6c8;
+  --go:#e8ecf2; --go-ink:#152134; --go-line:#e8ecf2; --go-hover:#ffffff; --warn:#ffe914; --warn-ink:#111; --alarm:#ff2a1f; --dot:#7d8aa0; --value:#6fa8dc;
+  --focus:#e8ecf2; --num:#e8ecf2; --pic:#000;
+  --band:#212c3e; --band-text:#e8ecf2; --band-dim:#b4c0d0; --band-line:#3a4554; --band-rule:#6f7d93; --band-hover:#2a3546;
+  --photo-filter:grayscale(1) contrast(1.05) brightness(.55);
+  --wash-a:.93; --wash-b:.45; --credit:rgba(255,255,255,.72);
+  /* the offer band */
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#eef0f2; --bg-rgb:238,240,242; --desk:#f8f9fa; --line:#c9ced4; --rule:#15181b;
+  --text:#15181b; --strong:#000; --lead:#2a2f35; --dim:#4f565e; --faint:#5a626b;
+  --key-bg:#f8f9fa; --key-line:#8a9199; --key-hover:#fff; --key-hover-line:#15181b;
+  --go:#15181b; --go-ink:#eef0f2; --go-line:#15181b; --go-hover:#2f3640; --warn:#ffe914; --warn-ink:#111; --alarm:#c81e10; --dot:#8d949b; --value:#1f5fa8;
+  --focus:#15181b; --num:#15181b; --pic:#1a1c1f;
+  --band:#152134; --band-text:#eef0f2; --band-dim:#b4c0d0; --band-line:#3a4554; --band-rule:#eef0f2; --band-hover:#212c3e;
+  --photo-filter:grayscale(1) contrast(.92) brightness(1.12);
+  --wash-a:.94; --wash-b:.5; --credit:rgba(20,20,20,.85);
+}
+:root{--pad:clamp(16px,3.2vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.45;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1520px;margin:0 auto;padding:0 var(--pad)}
+.cond{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;text-transform:uppercase}
+.led{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--dot);vertical-align:-.02em;margin-right:.6em}
+.led.alarm{background:var(--alarm)}
+canvas.dots{display:block;width:100%}
+
+/* ---------- top bar (B) + theme switch ---------- */
+.status{position:sticky;top:0;z-index:20;background:rgba(var(--bg-rgb),.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.status .wrap{display:flex;align-items:center;gap:clamp(12px,2.4vw,32px);min-height:52px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.status a{text-decoration:none}
+.status .who{color:var(--strong);font-weight:500}
+.status .avail{color:var(--dim)}
+.status nav{display:flex;gap:clamp(12px,2vw,28px);margin-left:auto}
+.status nav a{color:var(--dim);padding:6px 0}
+.status nav a:hover{color:var(--strong)}
+.status .cta{background:var(--go);color:var(--go-ink);padding:8px 14px;font-weight:500;box-shadow:inset 0 0 0 1px var(--go-line)}
+.status .cta:hover{background:var(--strong);color:var(--bg);box-shadow:none}
+.theme{font:inherit;letter-spacing:inherit;text-transform:inherit;display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:0 10px 0 8px;background:none;color:var(--dim);border:1px solid var(--key-line);cursor:pointer}
+.theme:hover{color:var(--strong);border-color:var(--key-hover-line)}
+.theme .track{position:relative;width:26px;height:14px;border-radius:7px;border:1.5px solid currentColor;flex:none}
+.theme .track::after{content:"";position:absolute;top:2px;left:2px;width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .15s}
+[data-theme="light"] .theme{color:var(--text)}
+[data-theme="light"] .theme .track::after{transform:translateX(12px)}
+
+/* ---------- first screen (B) ---------- */
+.hero{position:relative;overflow:hidden}
+.hero .photo{position:absolute;inset:0;overflow:hidden}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--hx,62%) var(--hy,40%);transform:scale(var(--hz,1));transform-origin:var(--hx,62%) var(--hy,40%);filter:var(--photo-filter)}
+.hero .photo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,var(--bg) 0,rgba(var(--bg-rgb),var(--wash-a)) 38%,rgba(var(--bg-rgb),var(--wash-b)) 100%),
+  linear-gradient(0deg,var(--bg) 0,rgba(var(--bg-rgb),0) 35%)}
+.hero .wrap{position:relative;padding-top:clamp(56px,9vw,150px);padding-bottom:clamp(40px,6vw,88px)}
+.hero .tag{color:var(--dim);margin-bottom:28px}
+h1{font-size:clamp(3.1rem,10.4vw,10.5rem);line-height:.86;letter-spacing:-.015em;max-width:9.5em}
+h1 em{font-style:normal;color:var(--faint)}
+.hero-row{display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,80px);margin-top:clamp(32px,4.5vw,64px);align-items:end}
+.hero-row p{font-size:clamp(1.25rem,1.9vw,1.65rem);line-height:1.42;color:var(--lead);max-width:34em}
+.hero-row .place{font-size:clamp(1rem,1.2vw,1.15rem);color:var(--dim);margin-top:16px}
+.keys{display:flex;flex-wrap:wrap;gap:10px}
+.key{display:inline-flex;align-items:center;min-height:54px;padding:0 22px;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.04em;border:1px solid var(--key-line);background:var(--key-bg);color:var(--strong);transition:background .12s,border-color .12s,color .12s}
+.key:hover{background:var(--key-hover);border-color:var(--key-hover-line)}
+.key.go{background:var(--go);border-color:var(--go-line);color:var(--go-ink);font-weight:500}
+.key.go:hover{background:var(--strong);border-color:var(--strong);color:var(--bg)}
+.credit{position:absolute;right:var(--pad);bottom:12px;color:var(--lead);font:400 13px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:0;text-transform:none}   /* step 186: set as a caption */
+
+/* ---------- standards: readout row (B) ---------- */
+.readouts{background:var(--desk)}
+.readouts .wrap{display:grid;grid-template-columns:1.1fr repeat(4,1fr)}
+.readouts .cell{padding:22px 20px 22px 0;border-right:1px solid var(--line);margin-right:20px}
+.readouts .cell:last-child{border-right:0;margin-right:0}
+.readouts .mono{color:var(--dim);display:block}
+.readouts b{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:clamp(1.2rem,1.9vw,1.7rem);letter-spacing:.01em}
+.readouts span.d{font-size:14px;color:var(--dim);line-height:1.3;display:block;margin-top:2px}
+
+section{padding:clamp(64px,9vw,140px) 0}
+.title{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end;margin-bottom:clamp(32px,5vw,72px)}
+.title h2{grid-column:1/10;font-size:clamp(2.6rem,8.4vw,8.4rem);line-height:.88;letter-spacing:-.012em}
+.title .side{grid-column:10/13;color:var(--dim);padding-bottom:.6em}
+.title .side a{color:var(--text);text-underline-offset:5px}
+
+/* ---------- case studies: numbered plates (C) ---------- */
+.plate{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end;padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--line);text-decoration:none;position:relative}
+.plate .n{grid-column:1/4;align-self:start}
+.plate .n canvas{max-width:250px}
+.plate .pic{grid-column:4/10;overflow:hidden;background:var(--pic)}
+.plate .pic img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.plate:hover .pic img{transform:scale(1.03)}
+.plate:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.plate .txt{grid-column:10/13}
+.plate .txt .mono{color:var(--dim)}
+.plate .txt .mono b{font-weight:500;color:var(--text)}
+.plate h3{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1;letter-spacing:.003em;margin:12px 0 10px}
+.plate p{font-size:15px;line-height:1.42;color:var(--dim)}
+.plate .go{display:inline-block;margin-top:16px;font-weight:500;border-bottom:1px solid var(--text);padding-bottom:3px;transition:padding .2s}
+.plate:hover .go{padding-right:10px}
+.plate:nth-of-type(even) .pic{grid-column:1/7;grid-row:1}
+.plate:nth-of-type(even) .txt{grid-column:7/10;grid-row:1}
+.plate:nth-of-type(even) .n{grid-column:10/13;grid-row:1;justify-self:end;width:100%}
+.plate:nth-of-type(even) .n canvas{margin-left:auto}
+.plate .n .num{display:block;font:500 clamp(5rem,13vw,12rem)/.8 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:-.02em;color:var(--text);opacity:.2}   /* step 196: plain Plex Mono at 20% opacity, no dots */
+.plate:nth-of-type(even) .n{text-align:right}
+.plate:last-of-type{border-bottom:0}
+
+/* ---------- offers: counted in dots (C) ---------- */
+.offer{background:var(--band);color:var(--band-text)}
+/* step 159: the offer sits on the page ground, its cards like the boxes on Services */
+.offer{--band:var(--bg);--band-text:var(--text);--band-dim:var(--dim);--band-line:var(--line);--band-rule:var(--rule);--band-hover:var(--key-hover)}
+.offer .title .side{color:var(--band-dim)}
+.offer .title .side a{color:var(--band-text)}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.shelf>li{display:flex}
+.product{display:flex;flex-direction:column;width:100%;padding:22px 22px 24px;text-decoration:none;color:var(--band-text);background:var(--desk);border:0;border-radius:8px;transition:background .15s,border-color .15s}
+a.product:hover{background:var(--key-hover)}
+a.product:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.product.till{background:var(--desk)}
+/* step 197: the cards as product cards: a soft shadow, a lift on hover (light); a lighter card on dark, where a shadow does not show */
+.product{box-shadow:0 1px 2px rgba(21,33,52,.06),0 6px 20px rgba(21,33,52,.08);transition:background .15s,box-shadow .2s,transform .2s}
+a.product:hover{background:var(--desk);box-shadow:0 2px 4px rgba(21,33,52,.08),0 14px 34px rgba(21,33,52,.14);transform:translateY(-3px)}
+[data-theme="dark"] .product{background:#26324a;box-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28)}
+[data-theme="dark"] a.product:hover{background:#2c3953;box-shadow:0 2px 4px rgba(0,0,0,.35),0 16px 36px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){a.product:hover{transform:none}}
+/* step 198: Process and the offer on the ground of the standards strip (--desk); the cards white in light */
+section.method,section.offer{background:var(--desk);padding-block:clamp(64px,8vw,120px)}
+section.offer{--band:var(--desk);margin-top:0}
+[data-theme="light"] .product,[data-theme="light"] a.product:hover{background:#ffffff}
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--band-dim);margin:0;padding-bottom:16px;border-bottom:1px solid var(--band-line)}
+.pips{display:flex;gap:7px;align-items:center}
+.pips i{width:16px;aspect-ratio:1;border-radius:50%;background:var(--text)}
+.pips i.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--band-dim)}
+.scale{display:flex;align-items:center;gap:12px;color:var(--band-dim);margin:0 0 18px}   /* step 161: the dots are a scale of 5 */
+.p-for{text-align:right}
+.p-name{font:700 clamp(1.5rem,2.2vw,2.1rem)/1 "IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.003em;margin:20px 0 14px}
+.p-label{color:var(--band-dim);margin:0 0 8px}
+.p-box{list-style:none;margin:0 0 24px;padding:0;font-size:15px;line-height:1.4}
+.p-box li{padding:5px 0 5px 18px;position:relative}
+.p-box li::before{content:"";position:absolute;left:0;top:.75em;width:7px;aspect-ratio:1;border-radius:50%;background:var(--band-text)}
+.p-box code{font:400 .86em "IBM Plex Mono",monospace;color:var(--band-dim);margin-left:2px}
+.p-go{margin-top:auto;padding-top:4px;transition:padding .2s}
+a.product:hover .p-go{padding-left:10px}
+.p-price{color:var(--band-dim);margin:auto 0 16px}
+.till .key{align-self:flex-start}
+.p-terms{color:var(--band-dim);text-align:right}   /* step 179: three tiers and a custom list */
+.p-promise{font-size:16px;line-height:1.45;margin:0 0 18px;color:var(--text);min-height:2.9em}
+.shelf>li.wide{grid-column:1/-1}
+.product.till{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.product.till .p-name{min-height:0;margin:0 0 10px}.product.till .p-promise{margin:0;max-width:44em}
+.till-end{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.till-end .p-price{margin:0}
+
+/* ---------- contact (B) ---------- */
+.contact .lab{color:var(--dim);margin-bottom:18px}
+.contact .ask{font-size:clamp(2.2rem,5.4vw,5rem);line-height:.98;font-weight:700;text-transform:uppercase;letter-spacing:.003em;max-width:16em;margin:0 0 clamp(20px,2.6vw,32px)}   /* step 160: Home asks; Contact holds the details */
+.contact .ask + .say{max-width:34em}.contact .say + .keys{margin-top:clamp(24px,3vw,36px)}
+.contact .say{font-size:clamp(1.2rem,2vw,1.75rem);line-height:1.3;max-width:28em}
+.contact .place{color:var(--dim);max-width:40em;margin-top:12px}
+.contact .place a{color:var(--text);text-underline-offset:4px}
+.contact .mail{display:block;font-size:clamp(2.3rem,9.6vw,10rem);line-height:.9;text-decoration:none;color:var(--text);margin:clamp(24px,4vw,56px) 0;overflow-wrap:anywhere}
+.contact .mail:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.08em}
+.base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(40px,6vw,80px);padding-top:18px;color:var(--dim)}
+
+@media (max-width:980px){
+  .hero-row{grid-template-columns:1fr}
+  .readouts .wrap{grid-template-columns:1fr 1fr}
+  .readouts .cell:first-child{grid-column:1/-1;padding-bottom:0}
+  .readouts .cell{border-right:0;margin-right:0}
+  .status .avail{display:none}
+  .title h2,.title .side{grid-column:1/-1}
+  .plate .n,.plate:nth-of-type(even) .n{grid-column:1/5;grid-row:auto;justify-self:start}
+  .plate:nth-of-type(even) .n canvas{margin-left:0}
+  .plate:nth-of-type(even) .n{text-align:left}
+  .plate .pic,.plate:nth-of-type(even) .pic{grid-column:1/-1;grid-row:auto}
+  .plate .txt,.plate:nth-of-type(even) .txt{grid-column:1/-1;grid-row:auto}
+  .shelf{grid-template-columns:1fr 1fr}.p-name{min-height:0}
+}
+@media (max-width:560px){
+  /* the text sits on the whole photo here, so the wash is heavier */
+  :root{--wash-b:.8}
+  [data-theme="light"]{--wash-b:.84}
+  .status .who{margin-right:auto}
+  .status nav{margin-left:0;order:3;flex:1}
+  .status .theme{order:4}
+  .status .cta{order:2}
+  .shelf{grid-template-columns:1fr;gap:12px}.p-head{flex-direction:column;align-items:flex-start;gap:8px}.p-for{text-align:left}
+  .hero .wrap{padding-bottom:56px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+/* step 129: the scrolling client logo strip (from claude-logo-strip; host typography and theme colours) */
+.client-experience{padding:clamp(20px,2.5vw,32px) 0 clamp(36px,4.5vw,56px)}
+.strip-heading{display:flex;justify-content:flex-start;align-items:baseline;gap:24px;flex-wrap:wrap}
+.strip-heading h2{margin:0;font-size:clamp(23px,2vw,31px);line-height:1.15;letter-spacing:-.01em;color:var(--text)}
+.strip-heading{margin-top:10px}   /* step 177: under the logos, set as a caption */
+.strip-heading .note{margin:0;font:400 13px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--lead);max-width:44em}
+.strip-heading .note b{color:var(--lead);font-weight:400}
+.logo-window{overflow:hidden;margin-top:12px;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.logo-window:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.logo-track{display:flex;width:max-content;animation:client-roll 45s linear infinite}
+.logo-group{display:flex;align-items:center;gap:64px;list-style:none;padding:0 64px 0 0;margin:0;flex-shrink:0}
+.client-mark{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;width:180px;height:112px;flex-shrink:0}
+.client-mark img{width:180px;height:64px;object-fit:contain;filter:grayscale(1) brightness(.42) contrast(1.4);opacity:.78}
+.client-mark.lego img{width:64px;height:64px;filter:grayscale(1) contrast(1.2);opacity:.8}
+.client-mark.un img{width:66px;height:56px}
+.client-mark.kh img{width:64px;height:64px}
+.client-mark.siemens img{width:172px;height:42px}
+.client-mark.world-bank img{width:180px;height:62px}
+.client-mark.lottery img{width:152px;height:62px}
+.client-mark.irish-life img{width:135px;height:48px;filter:brightness(0);opacity:.74}
+.brand-label{font-size:12px;color:var(--dim);white-space:nowrap;line-height:1.25}
+[data-theme="dark"] .client-mark img{filter:grayscale(1) brightness(0) invert(1);opacity:.74}
+[data-theme="dark"] .client-mark.lego img{filter:grayscale(1) brightness(1.35);opacity:.86}
+@keyframes client-roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.logo-track{animation:none}.logo-window{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.logo-group[aria-hidden=true]{display:none}}
+@media(max-width:690px){.logo-window{margin-top:8px}.logo-group{gap:30px;padding-right:30px}.client-mark{width:148px;height:104px}.client-mark img{max-width:148px}.client-mark.world-bank img,.client-mark.siemens img{width:148px}}
+
+/* step 131: the logo mark beside the name; the theme switch floats bottom right */
+.status .who{display:inline-flex;align-items:center;gap:10px}
+.status .who .mark{width:24px;height:24px;flex:none;display:block}
+.status .who .mark circle{fill:var(--dot)}
+.status .who .mark circle.hot{fill:var(--alarm)}
+.theme.float{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:40;background:var(--desk);color:var(--text);box-shadow:0 4px 18px rgba(0,0,0,.25);font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.theme.float:hover{background:var(--key-hover)}
+.theme.float:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media print{.theme.float{display:none}}
+
+/* step 133: How I work band on Home, before the case studies */
+.method{}
+.method-lead{font-size:clamp(1.15rem,1.6vw,1.45rem);line-height:1.45;color:var(--lead);max-width:44em;margin:0 0 clamp(28px,4vw,48px)}
+.steps8{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps8 li{padding:18px 18px 22px 0;border-bottom:1px solid var(--line);font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.1rem,1.5vw,1.4rem);line-height:1.05;color:var(--text)}
+.steps8 li .mono{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:12px;letter-spacing:.06em;color:var(--dim);margin-bottom:10px}
+.steps8 li.gate{box-shadow:inset 2px 0 0 var(--alarm);padding-left:14px}
+.steps8 li.gate .mono::after{content:" · build starts after sign-off";text-transform:none;letter-spacing:0}
+.method-go{margin:clamp(36px,4.5vw,64px) 0 0;text-align:center}   /* step 178: the key after a section, centred and a size larger */
+.method-go .key{min-height:52px;padding:0 30px;font-size:17px}
+.method .title{margin-bottom:clamp(12px,1.6vw,22px)}
+.offer .key:not(.go):not(.soft){color:var(--band-text);border-color:var(--band-line)}
+.offer .key:not(.go):not(.soft):hover{background:var(--band-hover);border-color:var(--band-text)}
+@media(max-width:690px){.steps8{grid-template-columns:1fr 1fr}}
+.theme.float{border:0;border-radius:999px;padding:0 14px 0 12px;min-height:36px}   /* step 137: rounded, no stroke */
+
+/* step 139: pills, as on every page (yellow, soft, outline) */
+html,[data-theme="dark"]{--soft-fill:#2a3546;--soft-fill-hover:#344157}[data-theme="light"]{--soft-fill:#dfe3e8;--soft-fill-hover:#d3d8de}
+.key,.status .cta,.title .side a,.plate .go{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 20px;border-radius:999px;font:500 15px/1.2 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;border:1.5px solid transparent;box-shadow:none;transition:background .15s,color .15s,border-color .15s}
+.key::after,.plate .go::after{content:"\2192";transition:transform .15s}.key:hover::after,.plate:hover .go::after{transform:translateX(3px)}
+.key.go,.status .cta{background:var(--go);color:var(--go-ink)}.key.go:hover,.status .cta:hover{background:var(--go-hover);color:var(--go-ink);border-color:transparent}
+.status .cta{min-height:36px;padding:0 16px}.status .cta::after{content:"\2192";margin-left:8px}
+.key.soft{background:var(--soft-fill);color:var(--text)}.key.soft:hover{background:var(--soft-fill-hover)}
+.key:not(.go):not(.soft),.title .side a,.plate .go{background:transparent;color:var(--text);border-color:var(--key-line)}
+.key:not(.go):not(.soft):hover,.title .side a:hover,.plate:hover .go{background:var(--key-bg);border-color:var(--strong)}
+.title .side{align-self:center;padding-bottom:0}.title{align-items:center}
+.title .side a{min-height:34px;padding:0 14px;font-size:13.5px}
+.offer .title .side a{color:var(--band-text);border-color:var(--band-line)}.offer .title .side a:hover{background:var(--band-hover);border-color:var(--band-text)}
+.plate .go{margin-top:16px;padding-bottom:0}
+.key:focus-visible,.status .cta:focus-visible,.title .side a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.theme.float{padding:0;width:58px;min-height:36px;justify-content:center;gap:0}   /* step 141: icon only */
+
+/* step 144: numbers in circles */
+.nb{display:inline-flex;align-items:center;justify-content:center;min-width:1.75em;height:1.75em;padding:0 .4em;border-radius:999px;background:var(--strong);color:var(--bg);font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;letter-spacing:0;text-transform:none;line-height:1;font-variant-numeric:tabular-nums;font-size:12px;margin:0 8px 0 0}
+.steps8 li .nb{display:inline-flex;margin-bottom:10px}
+.steps8 .gate-note{display:block;font:400 12px "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--dim);text-transform:none;margin-bottom:6px}
+.steps8 li.gate .mono::after{content:none}
+.offer .nb{background:var(--band-text);color:var(--band)}
+
+.steps8 li{display:flex;flex-direction:row;align-items:center;gap:10px}   /* step 176: the number beside the name */
+.steps8 li .nb{flex:none;min-width:22px;height:22px;font-size:12px;margin:0}
+/* step 187: in light mode the page headings are in the navy of the dark mode */
+[data-theme="light"]{--head:#152134}
+[data-theme="light"] h1,[data-theme="light"] h2{color:var(--head)}
+/* step 198 (copied from site.css, keep both in step): the end of every page is a box, "Start with a call", a second hero (proposals/call-box).
+   Light: the navy of the dark theme. Dark: a raised card, lighter than the navy page. A field of grey dots with one red. */
+.footer.callfoot { padding-bottom: 28px; }
+.callbox {
+  --bg: #152134; --text: #e8ecf2; --strong: #fff; --head: #e8ecf2; --lead: #d3dbe6; --dim: #a9b6c8; --line: #3a4554;
+  --key-bg: #1b2739; --key-line: #4a5870; --key-hover: #2a3546; --key-hover-line: #a9b6c8;
+  --go: #e8ecf2; --go-ink: #152134; --go-line: #e8ecf2; --go-hover: #fff; --focus: #e8ecf2;
+  --field: #34425a; --hot: #ff2a1f;
+  color-scheme: dark; position: relative; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch;
+  background: var(--bg); color: var(--text); border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(21,33,52,.08), 0 18px 48px rgba(21,33,52,.18);
+}
+html:not([data-theme="light"]) .callbox { --bg: #26324a; --field: #3d4b66; box-shadow: 0 2px 4px rgba(0,0,0,.35), 0 18px 48px rgba(0,0,0,.4); }
+.callbox .cb-text { padding: clamp(40px, 6vw, 96px) clamp(28px, 5vw, 80px); position: relative; z-index: 1; }
+.callbox .cb-head { font: 700 clamp(3rem, 7.4vw, 6.75rem)/.9 "IBM Plex Sans Condensed", sans-serif; text-transform: uppercase; letter-spacing: -.012em; color: var(--text); margin: 0; }
+.callbox .cb-say { font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.4; color: var(--lead); max-width: 24em; margin: clamp(24px, 3vw, 36px) 0 0; padding-top: clamp(20px, 2.4vw, 28px); border-top: 1px solid var(--line); }
+.callbox .keys { margin-top: clamp(28px, 3vw, 40px); display: flex; gap: 12px; flex-wrap: wrap; }
+.callbox .cb-field { position: relative; background-image: radial-gradient(circle, var(--field) 2.6px, transparent 3px); background-size: 22px 22px; background-position: 11px 11px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
+.callbox .cb-field i { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); left: calc(11px + 22px * 9 - 4px); top: calc(11px + 22px * 7 - 4px); box-shadow: 0 0 0 6px rgba(255,42,31,.14); }
+.footer.callfoot .base { margin-top: 28px; }
+@media (max-width: 760px) {
+  .callbox { grid-template-columns: 1fr; }
+  .callbox .cb-field { height: 120px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); mask-image: linear-gradient(to bottom, transparent, #000 60%); }
+}
+.footer.callfoot{display:block;margin-top:clamp(72px,8vw,112px)}
+/* step 199: the small link under the keys of the call box */
+.callbox .cb-more { margin: 20px 0 0; font-size: 15px; }
+.callbox .cb-more a { color: var(--lead); text-underline-offset: 4px; }
+.callbox .cb-more a:hover { color: var(--strong); }
+/* step 200: colour has one job, the kind of work (proposals/colour-code, P1). A 3 px stroke on top of each service card and box.
+   Grey stays normal, red stays the alarm. Light / dark: steel blue, teal, muted violet. */
+html { --k-study: #8fb0d2; --k-screens: #7dbdb8; --k-style: #b0a3d6; }
+[data-theme="light"] { --k-study: #4a6f94; --k-screens: #3d7a78; --k-style: #75659c; }
+:root a.product, :root a.product:hover { background-image: linear-gradient(var(--hue), var(--hue)); background-size: 100% 3px; background-repeat: no-repeat; background-position: 0 0; }
+a.product[href$="tier-start"] { --hue: var(--k-study); }
+a.product[href$="tier-screens"] { --hue: var(--k-screens); }
+a.product[href$="tier-standard"] { --hue: var(--k-style); }
+:root .product.till { background-image: linear-gradient(var(--k-study), var(--k-study)), linear-gradient(var(--k-screens), var(--k-screens)), linear-gradient(var(--k-style), var(--k-style)); background-size: 28px 3px; background-repeat: no-repeat; background-position: 22px 0, 54px 0, 86px 0; }
+</style>
 </head>
 <body>
-  <main>
-    <span class="tag">Test site</span>
-    <h1>Hello! This page is live.</h1>
-    <p>This is a small test website hosted for free on GitHub Pages. Edit <code>index.html</code> in the repository and the changes show up here within a minute or two.</p>
 
-    <div class="card">
-      <p id="msg">Click the button to check that JavaScript works too.</p>
-      <button id="btn" type="button">Say hi</button>
+<header class="status mono">
+  <div class="wrap">
+    <a class="who" href="index.html"><img class="mark" src="assets/senses-mark.png" width="24" height="24" alt=""><span>Balázs Nagy</span></a>
+    <nav aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="ess.html">Process</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="cta" href="contact.html">Contact</a>
+  </div>
+</header>
+<button class="theme float" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="track" aria-hidden="true"></span></button>
+
+<main>
+<div class="hero">
+  <div class="photo" style="--hx:60%;--hy:30%;--hz:1"><img src="assets/ess-photo-mcr.jpg" width="2000" height="1285" alt="The main control room of the European Spallation Source: operators at their desks under large status screens"></div>
+  <div class="wrap">
+    <h1 class="cond">Operator interfaces <em>for</em> science <em>and</em> industry</h1>
+    <div class="hero-row">
+      <div>
+        <p>I design the screens operators use to run a machine. Since 2024 that machine has been the European Spallation Source in Lund, where I design operator panels and deliver them as working CS-Studio displays.</p>
+        <p class="place">I work remotely from Lund. I can be on site in Lund, Malmö or Copenhagen two or three days a week, and further away a few days a month.</p>
+      </div>
     </div>
+  </div>
+  <span class="credit mono">Photo: Ulrika Hammarlund/ESS</span>
+</div>
 
-    <footer>Last updated <span id="updated"></span></footer>
-  </main>
-  <script>
-    let n = 0;
-    document.getElementById('btn').addEventListener('click', () => {
-      n++;
-      document.getElementById('msg').textContent =
-        n === 1 ? 'Hi there! 👋 Everything works.' : `Hi again! (${n} clicks)`;
-    });
-    document.getElementById('updated').textContent =
-      new Date(document.lastModified).toLocaleDateString();
-  </script>
+<div class="readouts" role="group" aria-label="Standards">
+  <div class="wrap">
+    <div class="cell"><span class="mono">Standards I work by</span></div>
+    <div class="cell"><b>ISA-101</b><span class="d">HMI design for process automation</span></div>
+    <div class="cell"><b>EEMUA 191</b><span class="d">Alarm systems</span></div>
+    <div class="cell"><b>EEMUA 201</b><span class="d">Control rooms and their screens</span></div>
+    <div class="cell"><b>ISO 11064</b><span class="d">Control centre design</span></div>
+  </div>
+</div>
+
+
+<section class="client-experience" aria-labelledby="experience-title">
+  <div class="logo-window" tabindex="0" role="region" aria-label="Client logos"><div class="logo-track"><ul class="logo-group" aria-label="Selected project experience"><li class="client-mark ess"><img src="assets/client-logos/ess.svg" alt="European Spallation Source" width="180" height="68" draggable="false"></li><li class="client-mark lego"><img src="assets/client-logos/lego.svg" alt="LEGO Group" width="180" height="68" draggable="false"></li><li class="client-mark siemens"><img src="assets/client-logos/siemens.svg" alt="Siemens" width="180" height="68" draggable="false"></li><li class="client-mark world-bank"><img src="assets/client-logos/world-bank.svg" alt="World Bank" width="180" height="68" draggable="false"></li><li class="client-mark un"><img src="assets/client-logos/un.svg" alt="United Nations / UNISDR" width="180" height="68" draggable="false"><span class="brand-label">United Nations / UNISDR</span></li><li class="client-mark irish-life"><img src="assets/client-logos/irish-life.svg" alt="Irish Life" width="180" height="68" draggable="false"></li><li class="client-mark lottery"><img src="assets/client-logos/lottery.svg" alt="Irish National Lottery" width="180" height="68" draggable="false"></li><li class="client-mark kh"><img src="assets/client-logos/kh.svg" alt="K&amp;H Bank" width="180" height="68" draggable="false"></li></ul><ul class="logo-group" aria-hidden="true"><li class="client-mark ess"><img src="assets/client-logos/ess.svg" alt="" width="180" height="68" draggable="false"></li><li class="client-mark lego"><img src="assets/client-logos/lego.svg" alt="" width="180" height="68" draggable="false"></li><li class="client-mark siemens"><img src="assets/client-logos/siemens.svg" alt="" width="180" height="68" draggable="false"></li><li class="client-mark world-bank"><img src="assets/client-logos/world-bank.svg" alt="" width="180" height="68" draggable="false"></li><li class="client-mark un"><img src="assets/client-logos/un.svg" alt="" width="180" height="68" draggable="false"><span class="brand-label">United Nations / UNISDR</span></li><li class="client-mark irish-life"><img src="assets/client-logos/irish-life.svg" alt="" width="180" height="68" draggable="false"></li><li class="client-mark lottery"><img src="assets/client-logos/lottery.svg" alt="" width="180" height="68" draggable="false"></li><li class="client-mark kh"><img src="assets/client-logos/kh.svg" alt="" width="180" height="68" draggable="false"></li></ul></div></div>
+  <div class="wrap">
+    <div class="strip-heading"><p class="note" id="experience-title"><b>Past clients.</b> Work delivered directly and through agency partners.</p></div>
+  </div>
+</section>
+
+<section class="method" id="process" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="title"><h2 class="cond" id="method-title">Process</h2></div>
+    <p class="method-lead">Most projects follow these eight steps, with the owner and the integrator of the system. The key rule sits between the fourth and the fifth: the build in Phoebus starts only after the concept is agreed.</p>
+    <ol class="steps8"><li><span class="nb">1</span>Discovery</li><li><span class="nb">2</span>Define logic</li><li><span class="nb">3</span>Mockup</li><li><span class="nb">4</span>Review</li><li><span class="nb">5</span>Build</li><li><span class="nb">6</span>Test and refine</li><li><span class="nb">7</span>Hand over</li><li><span class="nb">8</span>Maintain</li></ol>
+    <p class="method-go"><a class="key" href="ess.html">The whole process</a></p>
+  </div>
+</section>
+
+<section id="case-studies">
+  <div class="wrap">
+    <div class="title"><h2 class="cond">Case studies</h2></div>
+
+
+    <a class="plate" href="loki.html">
+      <div class="n"><span class="num" aria-hidden="true">01</span></div>
+      <div class="pic"><img src="assets/hero-loki.jpg" width="3200" height="1800" loading="lazy" alt="The LoKI synoptic view on a monitor, grey panels along the beam line with two yellow bars and one red beamstop"></div>
+      <div class="txt"><p class="mono"><b>European Spallation Source</b><br>Accelerator control software<br>2026</p><h3>LoKI instrument screens</h3><p>Operator screens for a neutron instrument.</p></div>
+    </a>
+
+    <a class="plate" href="alarm-area-panel.html">
+      <div class="n"><span class="num" aria-hidden="true">02</span></div>
+      <div class="pic"><img src="assets/hero-alarm-area-panel.jpg" width="3200" height="1800" loading="lazy" alt="The Alarm Area Panel before, all green, and after, grey tiles where only the areas in alarm are coloured"></div>
+      <div class="txt"><p class="mono"><b>European Spallation Source</b><br>Accelerator control software<br>2026</p><h3>Alarm Area Panel</h3><p>Alarms by area, for the main control room.</p></div>
+    </a>
+
+    <a class="plate" href="lego.html">
+      <div class="n"><span class="num" aria-hidden="true">03</span></div>
+      <div class="pic"><img src="assets/hero-lego.jpg" width="3200" height="1800" loading="lazy" alt="The LEGO call system on a tablet and a wall monitor: buttons to create calls, an accepted call, and a list of work centres"></div>
+      <div class="txt"><p class="mono"><b>LEGO Group</b><br>Factory floor software<br>2022 to 2023</p><h3>LEGO Group</h3><p>A call system for the factory floor, for around 900 people at the machines.</p></div>
+    </a>
+
+    <a class="plate" href="irish-life.html">
+      <div class="n"><span class="num" aria-hidden="true">04</span></div>
+      <div class="pic"><img src="assets/hero-irish-life.jpg" width="3200" height="1800" loading="lazy" alt="The Irish Life Financial Overview on a laptop and a phone: assets, debts and the share of income spent"></div>
+      <div class="txt"><p class="mono"><b>Irish Life</b><br>Financial product design<br>2021 to 2022</p><h3>Irish Life</h3><p>Financial advice tools for insurance customers and their advisers.</p></div>
+    </a>
+    <p class="method-go"><a class="key" href="work.html">All work</a></p>
+  </div>
+</section>
+
+<section class="offer" id="offer">
+  <div class="wrap">
+    <div class="title"><h2 class="cond">What I can do for a team</h2><p class="side mono">Three kinds of work, smallest first. For EPICS and Phoebus labs, and teams on other control systems.</p></div>
+    <ul class="shelf">
+      <li><a class="product" href="services.html#tier-start"><p class="p-head mono"><span class="pips" role="img" aria-label="Size of the engagement: 1 of 3"><i></i><i class="off"></i><i class="off"></i></span><span class="p-terms">Fixed price</span></p><h3 class="p-name">System study or<br>screen review</h3><p class="p-promise">A small first step: I study one system, or review its screens.</p><p class="p-label mono">You receive</p><ul class="p-box"><li>Study: written description and screen logic</li><li>Review: findings ranked by risk, with fixes</li><li>Either way: the price is agreed first</li></ul><span class="p-go mono">See the full offer →</span></a></li>
+      <li><a class="product" href="services.html#tier-screens"><p class="p-head mono"><span class="pips" role="img" aria-label="Size of the engagement: 2 of 3"><i></i><i></i><i class="off"></i></span><span class="p-terms">By the day</span></p><h3 class="p-name">New screens and<br>redesigns</h3><p class="p-promise">I design operator screens, including overviews and how alarms are shown.</p><p class="p-label mono">You receive</p><ul class="p-box"><li>Working Phoebus display files <code>.bob</code></li><li>Concept and mockups for other control systems</li><li>A handover note with each screen</li></ul><span class="p-go mono">See the full offer →</span></a></li>
+      <li><a class="product" href="services.html#tier-standard"><p class="p-head mono"><span class="pips" role="img" aria-label="Size of the engagement: 3 of 3"><i></i><i></i><i></i></span><span class="p-terms">Monthly retainer</span></p><h3 class="p-name">Style guide and<br>design support</h3><p class="p-promise">I build a style guide into Phoebus, then design each new screen.</p><p class="p-label mono">You receive</p><ul class="p-box"><li>Named colours and fonts <code>.def</code>, widget classes</li><li>A sample screen and a checking script</li><li>Each new screen as working display files</li></ul><span class="p-go mono">See the full offer →</span></a></li>
+      <li class="wide"><div class="product till"><div><h3 class="p-name">A combination for your team</h3><p class="p-promise">If none of the three fits on its own, we start with a call. After it I send one proposal with the combination your team needs.</p></div><div class="till-end"><p class="p-price mono">No charge for the first call</p></div></div></li>
+    </ul>
+    <p class="method-go"><a class="key" href="services.html">All services in full</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="footer callfoot" data-block="footer">
+  <div class="wrap">
+    <section class="callbox" aria-labelledby="call-title">
+      <div class="cb-text">
+        <h2 class="cb-head" id="call-title">Start with<br>a call</h2>
+        <p class="cb-say">Call me about your operator screens, or write first and we will agree a time.</p>
+        <div class="keys"><a class="key go" href="tel:+46703078672" aria-label="Call +46 70 307 86 72">+46 70 307 86 72</a><a class="key" href="mailto:balazs@senses.hu?subject=Operator%20screens&amp;body=System%3A%20%0D%0AControl%20system%20(EPICS%20and%20Phoebus%2C%20or%20other)%3A%20%0D%0AScreens%20you%20need%20(new%2C%20or%20a%20redesign)%3A%20%0D%0AGood%20times%20for%20a%20call%3A%20%0D%0A" aria-label="Email balazs@senses.hu">balazs@senses.hu</a></div>
+        <p class="cb-more"><a href="contact.html">CV, LinkedIn and all contact details</a></p>
+      </div>
+      <div class="cb-field" aria-hidden="true"><i></i></div>
+    </section>
+    <div class="base mono">
+      <span>Balázs Nagy · Senses · Lund, Sweden</span>
+      <nav></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ---- numerals drawn from dots (from direction C). Colours are read from the theme at every draw. ---- */
+  var all = [].slice.call(document.querySelectorAll('canvas.dots'));
+  var FONT = '500 100px "IBM Plex Mono", ui-monospace, Menlo, monospace';   /* step 194: Plex Mono, the zero with a dot */
+
+  function draw(c) {
+    var colour = getComputedStyle(root).getPropertyValue('--num').trim() || '#e6e8ea';
+    c.style.height = '';
+    var w = Math.round(c.getBoundingClientRect().width);
+    if (!w) return;
+    var what = c.getAttribute('data-dots');
+    var cols = parseFloat(c.getAttribute('data-cols')) || 30;
+    var pitch = Math.max(3.2, w / cols);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    var m = document.createElement('canvas'), mx = m.getContext('2d', { willReadFrequently: true });
+    mx.font = FONT;
+    var fs = 100 * (w * 0.97) / mx.measureText(what).width;
+    var h = Math.ceil(fs * 0.74);
+    m.width = w; m.height = h;
+    mx.font = FONT.replace('100px', fs + 'px');
+    mx.textBaseline = 'alphabetic';
+    mx.fillText(what, 0, fs * 0.715);
+    var px = mx.getImageData(0, 0, w, h).data;
+    var a = function (x, y) { x = Math.round(x); y = Math.round(y); return (x < 0 || y < 0 || x >= w || y >= h) ? 0 : px[(y * w + x) * 4 + 3] / 255; };
+    var o = pitch * 0.42;
+    var cover = function (x, y) { return (a(x, y) * 2 + a(x - o, y) + a(x + o, y) + a(x, y - o) + a(x, y + o)) / 6; };
+
+    c.width = w * dpr; c.height = h * dpr; c.style.height = h + 'px';
+    var g = c.getContext('2d');
+    g.scale(dpr, dpr);
+    g.fillStyle = colour;
+    var row = 0;
+    for (var y = pitch / 2; y < h; y += pitch * 0.866, row++) {
+      for (var x = (row % 2 ? pitch : pitch / 2); x < w; x += pitch) {
+        var r = pitch * 0.48 * cover(x, y);
+        if (r < 0.35) continue;
+        g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+      }
+    }
+  }
+  function go() { all.forEach(draw); }
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(go, 120); });
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load(FONT).then(go, go);
+    setTimeout(go, 1500);
+  } else { window.addEventListener('load', go); }
+
+  /* ---- theme switch: dark by default, the choice is kept in localStorage ---- */
+  var btn = document.getElementById('theme');
+  function set(theme, keep) {
+    root.setAttribute('data-theme', theme);
+    var t = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'; btn.setAttribute('aria-label', t); btn.title = t;
+    if (keep) { try { localStorage.setItem('senses-theme', theme); } catch (e) {} }
+    go();
+  }
+  set(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  btn.addEventListener('click', function () {
+    set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+})();
+</script>
+<script>/* step 171: open the page with #tune to drag and zoom the hero picture (tools/tune.js, not published) */
+if(location.hash==="#tune"){var t=document.createElement("script");t.src="../tools/tune.js";document.body.appendChild(t)}</script>
 </body>
 </html>
