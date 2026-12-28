@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarm Area Panel · Balázs Nagy</title>
+<meta name="description" content="Case study: the Alarm Area Panel for the main control room of the European Spallation Source.">
+<script>
+/* Theme before first paint. Dark is the default; light only if the visitor chose it. */
+(function(){try{if(localStorage.getItem('senses-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSans-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Medium.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-SemiBold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexSansCondensed-Bold.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Regular.css">
+<link rel="stylesheet" href="assets/fonts/IBMPlexMono-Medium.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Alarm Area Panel · Balázs Nagy">
+<meta property="og:description" content="Case study: the Alarm Area Panel for the main control room of the European Spallation Source.">
+<meta property="og:image" content="assets/og-alarm-area-panel.jpg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="status mono" data-block="masthead">
+  <div class="wrap">
+    <a class="who" href="index.html"><img class="mark" src="assets/senses-mark.png" width="24" height="24" alt=""><span>Balázs Nagy</span></a>
+    <nav aria-label="Main">
+      <a href="work.html" aria-current="true">Work</a>
+      <a href="ess.html">Process</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="cta" href="contact.html">Contact</a>
+  </div>
+</header>
+<button class="theme float" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="track" aria-hidden="true"></span></button>
+<main id="main">
+
+<div class="page-head grid has-result with-hero" data-block="page-head">
+    <p class="where small"><a href="work.html">Work</a> / Alarm Area Panel</p>
+    <h1>Alarm Area Panel</h1>
+    <p class="claim">Alarms by area, for the main control room of the European Spallation Source.</p>
+    <div class="result" data-block="promise">
+      <p class="label">In this case study</p>
+      <p class="said">Why grey is normal on an alarm overview, why each area tile carries one number, and how an acknowledged alarm stays readable.</p>
+    </div>
+    <dl class="facts five" data-block="facts">
+      <div><dt class="label">Client</dt><dd>European Spallation Source</dd></div>
+      <div><dt class="label">Years</dt><dd>2026</dd></div>
+      <div class="w3"><dt class="label">Role</dt><dd>Senior HMI and Operator Interface Designer</dd></div>
+      <div><dt class="label">Team</dt><dd>With a shift leader, the control room's operations lead and a controls engineer</dd></div>
+      <div class="w3"><dt class="label">Tools</dt><dd>Figma, CS-Studio (Phoebus)</dd></div>
+    </dl>
+</div>
+
+<div class="hero-band" data-block="hero">
+  <img src="assets/hero-alarm-area-panel.jpg" width="1600" height="900" alt="Two alarm area panels on a dark ground: the old one behind, every normal area green, and the redesign in front, where normal is grey. Lifted out: the three areas that need attention, FBIS with 3 alarms in red, CWS with 1 in yellow, and Global RF with 2 acknowledged in pale red" fetchpriority="high">
+</div>
+
+<div class="grid after-hero">
+    <div class="proof portraits" data-block="proof">
+        <figure>
+          <a href="assets/aap-mcr-before.png"><img src="assets/aap-mcr-before.png" width="1280" height="1673" alt="The current MCR Alarm Area Panel in CS-Studio: 35 tiles in three columns, each named with a number code. 31 are green, CWS is yellow, FBIS is red, and Global RF and Modulators and RFPSs are pale pink with grey names."></a>
+          <figcaption class="small soft">Before: every normal area is green.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/aap-mcr-after.png"><img src="assets/aap-mcr-after.png" width="1280" height="1673" alt="The redesigned MCR Alarm Area Panel in CS-Studio: a wide Urgent bar on top, then grey tiles with large bold names. CWS is yellow with 1, FBIS is red with 3, Global RF and Modulators and RFPSs are pale red with 2 and 3."></a>
+          <figcaption class="small soft">After: the same alarms on the redesign. Normal is grey, and a tile in alarm shows its colour and a count.</figcaption>
+        </figure>
+    </div>
+</div>
+
+<div class="article grid" data-block="article">
+
+  <nav class="contents" data-block="contents" aria-label="On this page">
+    <p class="label soft">On this page</p>
+    <ol>
+        <li><a href="#context">Context</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What I did</a>
+          <ol>
+            <li><a href="#grey">1. Grey is normal</a></li>
+            <li><a href="#count">2. One number on the tile</a></li>
+            <li><a href="#type">3. Type that uses the tile</a></li>
+            <li><a href="#acknowledged">4. Acknowledged, and still readable</a></li>
+            <li><a href="#tree">5. A click opens the alarm tree</a></li>
+          </ol>
+        </li>
+        <li><a href="#result">Result</a></li>
+    </ol>
+  </nav>
+
+  <div class="text" data-block="text">
+
+      <section id="context">
+        <h2>Context</h2>
+        <p class="lead">The Alarm Area Panel is shown in the main control room at ESS. It has one tile for each area of the facility, and it is read from across the room.</p>
+        <figure>
+          <a href="assets/ess-photo-mcr-team.jpg"><img src="assets/ess-photo-mcr-team.jpg" width="2400" height="1004" loading="lazy" alt="The main control room team of ESS gathered in the control room, with wall displays above them"></a>
+          <figcaption class="small soft">The main control room team during Beam on Dump 2, July 2026. Photo: ESS</figcaption>
+        </figure>
+      </section>
+
+      <section id="role">
+        <h2>My role</h2>
+        <p>The request came from the MCR, the main control room. I researched how the panel is used, drew the alternatives and made the mockup.</p>
+        <p>I started in the control room, with a shift leader. The scope was the area panel only, not the alarm tree, the alarm table or the configuration.</p>
+      </section>
+
+      <section id="problem">
+        <h2>Problem</h2>
+        <p>Every normal area was green, so the few tiles that mattered competed with more than twenty green ones. An acknowledged alarm turned pale and was hard to read from across the room. A red tile could mean one alarm or forty.</p>
+        <p>The goal: operators and shift leaders spot urgent alarms, see what needs action and decide what comes first, from across the room.</p>
+      </section>
+
+      <section id="what">
+        <h2>What I did</h2>
+        <p>I drew four tile concepts, each in the same five states, and seven versions of the panel, v0 to v6, each a whole panel with the same mock alarms. Five decisions came out of it: four are in the mockup, the fifth was added in the review.</p>
+
+        <h3 id="grey"><span class="nb">1</span>Grey is normal</h3>
+        <p>The question: is anything wrong? On a wall of green tiles the answer has to be searched for.</p>
+        <p>I chose grey for a normal area. Colour appears only on a tile with an alarm: yellow for minor, red for major, purple for invalid. Nothing blinks.</p>
+        <p>Above the grid, the Urgent bar collects the alarms the control room has chosen to watch most closely. The control room can change what goes into it.</p>
+        <p>Version v0 tests this choice alone: today's look, with grey for green. It was already a large gain: the green wall was the main problem. It is also the cheapest change. The review agreed to remove the green by editing an .ini file.</p>
+        <figure class="own">
+          <a href="assets/aap-decision-1.png"><img src="assets/aap-decision-1.png" width="835" height="677" loading="lazy" alt="Six rows of version v0: grey tiles with their names in the middle, and tiles in yellow, red, pale red, purple, pale yellow and pale purple, none with a number"></a>
+          <figcaption class="small soft">Version v0: today's look with one change, grey for normal. No counts yet.</figcaption>
+        </figure>
+
+        <h3 id="count"><span class="nb">2</span>One number on the tile</h3>
+        <p>The question: how many alarms are behind this tile? Without a count the panel cannot be used to prioritise.</p>
+        <p>A count cell for each severity put two numbers on one tile, and two numbers read slowly from a distance. I kept the other concept: the colour of the worst alarm in the area, and one number.</p>
+        <p>As a small badge in the corner (v1) the number was too small to read from the room. In v2 it is as large as the name, and its place is kept on every tile.</p>
+        <p>The number counts the alarms that are not yet acknowledged. Once they are acknowledged, the tile is to show how many came in the last 24 hours. That second part is still being worked out with the control room.</p>
+        <figure class="own">
+          <a href="assets/aap-decision-2.png"><img src="assets/aap-decision-2.png" width="765" height="420" loading="lazy" alt="Two tile concepts in two states: major acknowledged, and major acknowledged with a new minor alarm. In the upper row the tile has a count cell for each severity and shows 2 and 1 side by side. In the lower row it has one cell with the number 3"></a>
+          <figcaption class="small soft">From an early concept sheet. Above: a count for each severity. Below: one count, in the colour of the worst alarm. The state on the right is where most ideas fell apart.</figcaption>
+        </figure>
+
+        <h3 id="type"><span class="nb">3</span>Type that uses the tile</h3>
+        <p>The question: can the name be read from across the room? Today a name is one small line in the middle of a large tile, behind a sorting prefix such as 999.</p>
+        <p>In the mockup the name is bold, starts at the left edge and uses the tile. The review took this up: a larger font, to use more of the tile.</p>
+        <p>The rules come from the factory screens I worked on at LEGO, which are read from a similar distance: a quiet normal state, colour for severity, a number for how many.</p>
+        <p>The mockup shows the names without prefixes. Renaming is a configuration job, outside the design of the panel.</p>
+        <figure>
+          <a href="assets/aap-decision-3-before.png"><img src="assets/aap-decision-3-before.png" width="1380" height="304" loading="lazy" alt="Two rows of the current panel: three green tiles, then a yellow, a red and a pale pink one. Each name is one small line in the middle of its tile, after the prefix 999"></a>
+          <figcaption class="small soft">Before: the name is a small line in the middle of the tile, and the acknowledged tile on the right has grey text.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/aap-decision-3-after.png"><img src="assets/aap-decision-3-after.png" width="1406" height="384" loading="lazy" alt="Two rows of the mockup at the same tile width: Beam Instrumentation and Beam Production in grey, CWS in yellow with the number 1, FBIS in red with 3, Global RF in pale red with 2, and a second Global RF in grey"></a>
+          <figcaption class="small soft">After, at the same tile width: the name is bold and starts at the left edge, and the count is as large as the name. Mock alarms.</figcaption>
+        </figure>
+
+        <h3 id="acknowledged"><span class="nb">4</span>Acknowledged, and still readable</h3>
+        <p>The question: has someone taken this alarm, and how serious is it? Today an acknowledged tile turns pale and its name turns grey, too faint to read from across the room. An acknowledged major alarm then looks weaker than a new minor one, so the order of priority is reversed.</p>
+        <p>In v2 an acknowledged tile takes a pale version of its colour, and the name and the number stay dark. A border round the tile was dropped, because the ESS style guide does not use a border to carry a state.</p>
+        <p>I also drew v5: the acknowledged tile turns grey and keeps a strip of the full colour, 30 pixels high, at the bottom. In the review we chose v2, the pale tile.</p>
+        <div class="duo own">
+        <figure class="own">
+          <a href="assets/aap-decision-4-v2.png"><img src="assets/aap-decision-4-v2.png" width="562" height="556" loading="lazy" alt="The tile states of version v2: normal in grey; major, minor and invalid in full colour when new; the same three in a pale colour when acknowledged, with dark text and the number 3"></a>
+          <figcaption class="small soft">v2: an acknowledged tile takes a pale version of its colour.</figcaption>
+        </figure>
+        <figure class="own">
+          <a href="assets/aap-decision-4-v5.png"><img src="assets/aap-decision-4-v5.png" width="562" height="556" loading="lazy" alt="The tile states of version v5: the new states as in v2; the acknowledged tiles are grey with a strip of full red, yellow or purple along the bottom"></a>
+          <figcaption class="small soft">v5: an acknowledged tile turns grey and keeps a strip of the full colour.</figcaption>
+        </figure>
+        </div>
+
+        <h3 id="tree"><span class="nb">5</span>A click opens the alarm tree</h3>
+        <p>The question: what exactly is wrong in this area? The panel shows where. The alarm tree shows what.</p>
+        <p>I had left interaction out, because this is a screen to look at, not to click. The review added one step: a click on a tile opens the alarm tree, focused on that area.</p>
+        <p>Links to the alarm table and the alarm log were proposed too. They could be a distraction, so the operators are asked first. Later the control room team asked again for a route between the alarm windows, first from the table to the tree.</p>
+        <figure>
+          <a href="assets/aap-decision-5.png"><img src="assets/aap-decision-5.png" width="1386" height="300" loading="lazy" alt="The top of the CS-Studio window: a row of tabs for alarm trees, alarm tables, the alarm log table and the MCR Alarm Area Panel, above the first row of green tiles"></a>
+          <figcaption class="small soft">Today: the alarm trees, the alarm tables and the alarm log are tabs next to the panel.</figcaption>
+        </figure>
+      </section>
+
+      <section id="result">
+        <h2>Result</h2>
+        <p>The control room's operations lead and a controls engineer reviewed the proposals with me. We chose v2 and agreed five changes, which go to the main control room operations meeting to be prioritised.</p>
+        <p>I then presented the findings and the mockup to the control room team. One question from that session goes beyond the tile: whether the control room needs its own severity, apart from the system owner's.</p>
+        <p>If Phoebus cannot draw something, the design gives way in this order: the counts are kept first, then the quiet normal state, then the look of acknowledged alarms.</p>
+      </section>
+      <p class="tags" data-block="services" aria-label="Services in this case"><a class="pill outline sm" href="services.html#offer-understanding">Understanding the system</a> <a class="pill outline sm" href="services.html#offer-screens">Operator screens</a></p>
+
+
+  </div>
+</div>
+
+</main>
+
+<section class="end grid" data-block="end">
+  <div class="rule"></div>
+  <div class="next" data-block="next-case">
+    <p class="label">Next case study</p>
+    <h2>LEGO Group</h2>
+    <p class="more"><a class="go" data-block="onward-button" href="lego.html">Read the case study</a></p>
+  </div>
+</section>
+
+<footer class="footer callfoot" data-block="footer">
+  <div class="wrap">
+    <section class="callbox" aria-labelledby="call-title">
+      <div class="cb-text">
+        <h2 class="cb-head" id="call-title">Start with<br>a call</h2>
+        <p class="cb-say">Call me about your operator screens, or write first and we will agree a time.</p>
+        <div class="keys"><a class="key go" href="tel:+46703078672" aria-label="Call +46 70 307 86 72">+46 70 307 86 72</a><a class="key" href="mailto:balazs@senses.hu?subject=Operator%20screens&amp;body=System%3A%20%0D%0AControl%20system%20(EPICS%20and%20Phoebus%2C%20or%20other)%3A%20%0D%0AScreens%20you%20need%20(new%2C%20or%20a%20redesign)%3A%20%0D%0AGood%20times%20for%20a%20call%3A%20%0D%0A" aria-label="Email balazs@senses.hu">balazs@senses.hu</a></div>
+        <p class="cb-more"><a href="contact.html">CV, LinkedIn and all contact details</a></p>
+      </div>
+      <div class="cb-field" aria-hidden="true"><i></i></div>
+    </section>
+    <div class="base mono">
+      <span>Balázs Nagy · Senses · Lund, Sweden</span>
+      <nav></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  if (!btn) return;
+  function set(theme, keep) {
+    root.setAttribute('data-theme', theme);
+    var t = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'; btn.setAttribute('aria-label', t); btn.title = t;
+    if (keep) { try { localStorage.setItem('senses-theme', theme); } catch (e) {} }
+  }
+  set(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  btn.addEventListener('click', function () {
+    set(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+})();
+</script>
+</body>
+</html>
